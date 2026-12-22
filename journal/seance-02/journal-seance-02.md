@@ -32,7 +32,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 19:50 | 1 | - Consultation de la documentation `https://www.php.net/manual/fr/pdo.setattribute.php` et complétion des trous des 3 fichiers <br> - Execution de php init.php avec message annonçant 4 équipements <br>- Verification de data/pret.sqlite non tracé par git <br>- Relancement de php init.php | | |
-| | 2 | | | |
+| 21:54 | 2 | - Remplacement du tableau statique de la séance 1 en tableau alimenté par la base <br> - Pastille de couleur pour les états <br>- Message lorsque la liste des equipements est vide | | |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -47,7 +47,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
-> Réponse :
+> Réponse : `<?= ... ?>` affiche directement la valeur d'une variable sans necessité d'echo; `(int)` devant `$eq['id']` sert à caster l'id en int et s'assurer que la valeur passée est alors bien un entier.
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 

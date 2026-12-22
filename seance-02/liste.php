@@ -1,3 +1,15 @@
+<?php
+    require __DIR__ . '/inc/db.php';
+
+    $pdo = connecter();
+    $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+
+    function getStateClass ($state) {
+        $table_etat = ['Disponible' => 'table-success', 'Prêté' => 'table-warning', 'En panne' => 'table-danger'];
+        return $table_etat[$state];
+    }
+?>
+
 <!DOCTYPE html>
 <html lang="fr" data-bs-theme="light">
 
@@ -43,30 +55,20 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td>VP-001</td>
-                        <td>Vidéoprojecteur</td>
-                        <td class="table-success">Disponible</td>
-                        <td><a href="detail.html" role="button" class="btn btn-outline-primary btn-sm">Voir</a></td>
-                    </tr>
-                    <tr>
-                        <td>ON-001</td>
-                        <td>Onduleur</td>
-                        <td class="table-success">Disponible</td>
-                        <td><a href="detail.html" role="button" class="btn btn-outline-primary btn-sm"">Voir</a></td>
-                            </tr>
-                            <tr>
-                                <td>MN-001</td>
-                                <td>Moniteur</td>
-                                <td class=" table-warning">Pr&ecirc;t&eacute;</td>
-                        <td><a href="detail.html" role="button" class="btn btn-outline-primary btn-sm"">Voir</a></td>
-                            </tr>
-                            <tr>
-                                <td>IP-001</td>
-                                <td>Imprimante</td>
-                                <td class=" table-danger">En panne</td>
-                        <td><a href="detail.html" role="button" class="btn btn-outline-primary btn-sm"">Voir</a></td>
-                    </tr>
+                <?php if($equipements):?>
+                    <?php foreach ($equipements as $eq): ?>
+                        <tr>
+                            <td><?= e($eq['reference']) ?></td>
+                            <td><?= e($eq['designation']) ?></td>
+                            <td class="<?= getStateClass($eq['etat']); ?>"><?= e($eq['etat']) ?></td>
+                            <td><a class="btn btn-sm btn-outline-primary" href="detail.php?id=<?= (int) $eq['id'] ?>">Voir</a></td>
+                        </tr>
+                    <?php endforeach; ?>
+                <?php else: ?>
+                        <tr>
+                            <td colspan="4">Aucun équipement</td>
+                        </tr>
+                <?php endif; ?>
                 </tbody>
             </table>
         </div>
