@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Numéro ETU** | ETU003331 |
-| **Système** (Windows, macOS, Linux et version) | Windows |
+| **Système** (Windows, macOS, Linux et version) | Windows 11|
 | **Méthode d'installation** | WSL avec Ubuntu |
 | **Durée de l'installation** | 25 min |
 
