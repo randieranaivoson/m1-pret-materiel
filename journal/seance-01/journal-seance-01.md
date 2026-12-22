@@ -35,7 +35,7 @@ Une ligne par étape, remplie pendant le travail.
 | 06:36 | 1 | Squelette `liste.html` complété, 3 équipements ajoutés, validateur html passé | erreur 503 renvoyé par validator.w3.org | J'ai utilisé `https://www.freeformatter.com/html-validator.html` |
 | 06:53 | 2 | Attributs manquants (name, type) complétés, test de validation effectué (champ vide, e-mail non valide)| | |
 | 08:10 | 3 | - Barre responsive avec 2 liens, bouton de repli sur mobile et lien de la page courante visible<br>- Tableau avec lignes rayées, survol, états des équipements affichés en couleur<br>- Bouton "Voir" avec contour bleu<br>- Formulaire de prêt suivant le style bootstrap avec les deux dates côte à côte et bouton "enregistrer le prêt" plein<br>- Footer centré et séparé du contenu | - Tous les éléments du navbar n'étaient pas affichés lorsque j'appuyais sur le bouton de repli | - Mauvaise structure html, j'avais 2 div avec class="collapse navbar-collapse" donc j'ai supprimé l'autre|
-| | 4 | | | |
+| 11:10 | 4 | - Capture des pages liste.html et formulaire.html à 360 px; 768 px et 1280 px<br>- Correction de débordement du tableau grâce à la classe `table-responsive` | | |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -51,8 +51,7 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
-> Réponse :
-
+> Réponse : Parmi les largeurs 360px, 768px et 1280px la navigation se replie pour 768px et 360px. <br> La classe qui commande ce seuil est navbar-expand-lg (seuil de 992px ici avec le breakpoint `lg` d'après la documentation officielle de bootstrap)
 ---
 
 ## 3. Journal IA
