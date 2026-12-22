@@ -34,7 +34,7 @@ Une ligne par étape, remplie pendant le travail.
 |---|---|---|---|---|
 | 06:36 | 1 | Squelette `liste.html` complété, 3 équipements ajoutés, validateur html passé | erreur 503 renvoyé par validator.w3.org | J'ai utilisé `https://www.freeformatter.com/html-validator.html` |
 | 06:53 | 2 | Attributs manquants (name, type) complétés, test de validation effectué (champ vide, e-mail non valide)| | |
-| | 3 | | | |
+| 08:10 | 3 | - Barre responsive avec 2 liens, bouton de repli sur mobile et lien de la page courante visible<br>- Tableau avec lignes rayées, survol, états des équipements affichés en couleur<br>- Bouton "Voir" avec contour bleu<br>- Formulaire de prêt suivant le style bootstrap avec les deux dates côte à côte et bouton "enregistrer le prêt" plein<br>- Footer centré et séparé du contenu | - Tous les éléments du navbar n'étaient pas affichés lorsque j'appuyais sur le bouton de repli | - Mauvaise structure html, j'avais 2 div avec class="collapse navbar-collapse" donc j'ai supprimé l'autre|
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -61,13 +61,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** (durée, résultat) :
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
+- **Partie / niveau** : Partie 3 / Niveau 2
+- **Essai seul avant le prompt** (durée, résultat) : 15 min, je n'arrivais pas à trouver la cause pour laquelle tous les éléments du navbar n'étaient pas affichés lors de l'appui sur le bouton de repli
+- **Prompt envoyé** : En bootstrap v5.3 qu'est ce qui cause le fait que l'appui sur le bouton de repli n'affiche pas tous les éléments de mon navbar mais uniquement le navbar-brand?
+- **Réponse retenue** (résumé) : Lorsque tu appuies sur le bouton de repli (navbar-toggler), Bootstrap affiche uniquement le contenu qui se trouve dans l'élément ayant la classe collapse navbar-collapse. Vérifie la structure du navbar
 - **Réponse rejetée ou modifiée**, avec la raison :
-- **Vérification effectuée** (documentation, test dans le navigateur, validateur) :
-- **Apprentissage** (une phrase, avec vos mots) :
+- **Vérification effectuée** (documentation, test dans le navigateur, validateur) : J'avais effectivement 2 div avec collapse navbar-collapse, le 2 ème a été supprimé et le tout testé dans le navigateur
+- **Apprentissage** (une phrase, avec vos mots) : le bouton de repli affiche uniquement le contenu dans l'élément ayant comme classe collapse navbar-collapse
 
 ### Échange n° 2
 
