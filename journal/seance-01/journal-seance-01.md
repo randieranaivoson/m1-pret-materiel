@@ -37,7 +37,7 @@ Une ligne par étape, remplie pendant le travail.
 | 08:10 | 3 | - Barre responsive avec 2 liens, bouton de repli sur mobile et lien de la page courante visible<br>- Tableau avec lignes rayées, survol, états des équipements affichés en couleur<br>- Bouton "Voir" avec contour bleu<br>- Formulaire de prêt suivant le style bootstrap avec les deux dates côte à côte et bouton "enregistrer le prêt" plein<br>- Footer centré et séparé du contenu | - Tous les éléments du navbar n'étaient pas affichés lorsque j'appuyais sur le bouton de repli | - Mauvaise structure html, j'avais 2 div avec class="collapse navbar-collapse" donc j'ai supprimé l'autre|
 | 11:10 | 4 | - Capture des pages liste.html et formulaire.html à 360 px; 768 px et 1280 px<br>- Correction de débordement du tableau grâce à la classe `table-responsive` | | |
 | 12:05 | 5 | - Construction de la page detail.html à partir de la maquette et redirection de "Emprunter" vers le formulaire, "Voir" vers detail.html | | |
-| | 6 | | | |
+| 13:20 | 6 | - Bouton de bascule JavaScript pour changer de thème (sombre ou clair), dont des explications étaient disponibles dans la section Color Mode de la documentation officielle de bootstrap | J'avais du mal à fixer le bouton de changement de thème dans le nav | Utilisation de la classe order-lg-last pour que le bouton reste en tant que dernier élément du conteneur|
 
 ### Questions posées par le TP
 
@@ -70,15 +70,23 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** :
-- **Prompt envoyé** :
-- **Réponse retenue** :
+- **Partie / niveau** : Partie 6 / niveau 3
+- **Essai seul avant le prompt** : 10 min
+- **Prompt envoyé** : Comment recuperer la balise html avec javascript?
+- **Réponse retenue** : document.documentElement: document représente le document HTML chargé dans le navigateur et document.documentElement retourne l'élément racine du document, c'est-à-dire la balise <html>
 - **Réponse rejetée ou modifiée** :
-- **Vérification effectuée** :
-- **Apprentissage** :
+- **Vérification effectuée** : un console.log(document.documentElement.getAttribute('lang')) me donne bien le html lang en console
+- **Apprentissage** : documentElement retourne l'élément racine d'un document
 
-*(Dupliquez le bloc autant de fois que nécessaire.)*
+### Échange n° 3
+
+- **Partie / niveau** : Partie 6 / niveau 3
+- **Essai seul avant le prompt** : 15 min
+- **Prompt envoyé** : Comment fixer un bouton de changement de thème tout en haut à droite dans un nav avec bootstrap v5.3, même avec le bouton de repli pour les petits écrans?
+- **Réponse retenue** : L'astuce consiste à placer le bouton de thème en dehors du .collapse, puis à changer son ordre sur grand écran avec order-lg-last.
+- **Réponse rejetée ou modifiée** :
+- **Vérification effectuée** : Le bouton reste en haut à droite même avec la responsivité et le repli
+- **Apprentissage** : order-lg-last est une classe utilitaire qui place un élément en dernier dans son conteneur flex
 
 ---
 
@@ -92,9 +100,9 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ## 5. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-01/captures/`) :
+- **Défi choisi** (A, B, C ou D) : A
+- **Démarche suivie** : Stocker la valeur de data-bs-theme dans le localStorage et la changer lorsqu'on clique sur le bouton, puis modifier la valeur de data-bs-theme grâce à Javascript
+- **Résultat** (captures dans `journal/seance-01/captures/`) : Bouton fonctionnel permettant de basculer entre le thème clair et le thème sombre.
 - **Limites constatées** :
 
 Pour le défi C (Tailwind), complétez la comparaison :
