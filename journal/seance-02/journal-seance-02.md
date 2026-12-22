@@ -31,7 +31,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| 19:50 | 1 | - Consultation de la documentation `https://www.php.net/manual/fr/pdo.setattribute.php` et complétion des trous des 3 fichiers <br> - Execution de php init.php avec message annonçant 4 équipements <br>- Verification de data/pret.sqlite non tracé par git <br>- Relancement de php init.php | | |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -43,7 +43,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 1 : quelle différence de comportement entre `php init.php` lancé une première fois et une seconde fois ? Quel rôle joue `PDO::ERRMODE_EXCEPTION` ? Pourquoi le fichier `.sqlite` n'est-il pas versionné ?**
 
-> Réponse :
+> Réponse : - `php init.php` lancé la première fois crée le fichier sqlite qui n'existe pas encore et execute le script dans schema.sql . Lancé la deuxième fois, le fichier n'est plus recréé mais schema.sql supprime les tables d'abord puis recrée le tout <br> - `PDO::ERRMODE_EXCEPTION` sert à lever une exception PDOException si une erreur se produit <br> - Le fichier `.sqlite` n'est pas versionné à cause de la ligne `data/*.sqlite` qu'on a mis dans le gitignore
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
@@ -102,13 +102,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** (durée, résultat) :
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
+- **Partie / niveau** : Partie 1 / Niveau 1
+- **Essai seul avant le prompt** (durée, résultat) : 10 min à cause de l'oubli des noms des fonctions disponibles
+- **Prompt envoyé** : Donnez-moi la liste de fonctions de récupérations fetch en php avec pdo
+- **Réponse retenue** (résumé) : fetch() : une ligne à la fois; fetchAll() : toutes les lignes ; fetchColumn() : une valeur dans une colonne ; fetchObject() : une ligne sous forme d'objet.
 - **Réponse rejetée ou modifiée**, avec la raison :
-- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) :
-- **Apprentissage** (une phrase, avec vos mots) :
+- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) : documentation php `https://www.php.net/manual/fr/class.pdostatement.php`
+- **Apprentissage** (une phrase, avec vos mots) : les fonctions de récupérations de données sont fetch, fetchAll, fetchColumn, fetchObject
 
 ### Échange n° 2
 
