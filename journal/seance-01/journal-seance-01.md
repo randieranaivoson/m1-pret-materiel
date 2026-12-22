@@ -33,7 +33,7 @@ Une ligne par étape, remplie pendant le travail.
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 06:36 | 1 | Squelette `liste.html` complété, 3 équipements ajoutés, validateur html passé | erreur 503 renvoyé par validator.w3.org | J'ai utilisé `https://www.freeformatter.com/html-validator.html` |
-| | 2 | | | |
+| 06:53 | 2 | Attributs manquants (name, type) complétés, test de validation effectué (champ vide, e-mail non valide)| | |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -47,7 +47,7 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
-> Réponse :
+> Réponse : `id` sert à identifier un élément html tandis que `name` sert à identifier les données qui vont être envoyées ou récupérées lorsqu'on soumet un formulaire. C'est `name` qui servira à php.
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
