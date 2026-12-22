@@ -5,10 +5,10 @@
 | **Numéro ETU** | ETU003331 |
 | **Nom et prénom** | RANAIVOSON Miora Randie |
 | **Date** | 22/12/2026 |
-| **Durée réelle** | |
+| **Durée réelle** | 3h |
 | **Dépôt public** | https://github.com/randieranaivoson/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
-| **Dernier commit** | |
+| **Dernier commit** | auto-evaluation et bilan |
 
 ---
 
@@ -120,47 +120,47 @@ Pour le défi C (Tailwind), complétez la comparaison :
 
 **1. Quatre balises sémantiques de structure et leur rôle**
 
-> 
+> 4 balises sémantiques de structure et leur rôle: <br>- header pour l'en-tête de la page <br>- main pour le contenu principal <br> - footer pour le pied de page <br>- nav pour le menu de navigation
 
 **2. Pourquoi associer `label` et champ avec `for` et `id` ?**
 
-> 
+> Car `for` indique à quel champ le label est associé et `id` est nécessaire pour identifier l'élément label
 
 **3. Effet de `col-md-6` à 500 px, puis à 900 px**
 
-> 
+> à 500px un col-md-6 occupe toute la largeur de l'écran et à 900px un col-md-6 occupe la moitié
 
 **4. Différence entre `container` et `container-fluid`**
 
-> 
+> `container` possède une largeur maximale fixe selon les écrans et `container-fluid` occupe toujours la largeur à 100%
 
 **5. Priorité entre `style.css` et Bootstrap pour une même propriété**
 
-> 
+> Pour une même propriété, style.css est priorisé
 
 **6. Intérêt et coût d'un framework CSS**
 
-> 
+> Un framework css permet de réaliser une mise en page plus rapidement grâce à des classes qui sont déjà prédéfinies au lieu d'encore tout définir
 
 ---
 
 ## 7. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
+- **Une notion maintenant claire** : le repli de la barre de navigation avec Bootstrap. Seul le contenu placé dans l'élément collapse navbar-collapse est masqué puis affiché par le bouton de repli
+- **Une notion encore floue** : gestion des colonnes bootstrap
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Part du travail assistée par l'IA** (estimation en %) : 30
 - **Question à poser en début de séance 2** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Structure d'une page HTML | ☐ | ☐ | ☐ | ☐ |
-| Formulaire HTML | ☐ | ☐ | ☐ | ☐ |
-| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☐ | ☐ |
-| Grille Bootstrap | ☐ | ☐ | ☐ | ☐ |
-| Tests responsive | ☐ | ☐ | ☐ | ☐ |
+| Structure d'une page HTML | ☐ | ☐ | ☐ | ☒ |
+| Formulaire HTML | ☐ | ☐ | ☒ | ☐ |
+| CSS (sélecteurs, boîte, priorité) | ☐ | ☒ | ☐ | ☐ |
+| Grille Bootstrap | ☐ | ☐ | ☒ | ☐ |
+| Tests responsive | ☐ | ☐ | ☒ | ☐ |
 
 ---
 
