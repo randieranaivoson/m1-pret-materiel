@@ -37,7 +37,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 10:09 | 4 | - Affichage des détails (reference, designation, etat) et des historiques (plus récent en premier) d'un équipement dans detail.php dont l'identifiant est envoyé via get avec l'url `detail.php?id=`. La date de retour effective d'un prêt est affichée dans l'historique lorsque celle-ci existe <br>- Affichage de message d'erreur et renvoie de code HTTP 404 pour un identifiant invalide ou inexistant <br>- Le bouton "Emprunter" n'est affiché que si l'équipement est disponible et redirige vers `formulaire.php` avec l'équipement correspondant présélectionné | | |
 | 18:40 | 5 | - Création de inc/header.php et inc/footer.php que toutes les pages utilisent <br>- Titre de page et lien actif de la navigation selon la page sans dupliquer le fichier | | |
 | 20: 02 | 6 | Expérience A: <br>-Ajout d'un champ de recherche d'equipement par designation dans liste.php , via méthode get <br>- Requête sql construite directement en concatenant la valeur <br> Expérience B: <br>- Retirer l'echappement pour l'affichage du nom de l'emprunteur dans detail.php <br>- Enregistrement d'un prêt via le formulaire dont le nom de l'emprunteur est `<script>alert('XSS')</script>` <br>- Ouverture de la page d'équipement qui m'a directement affiché une alerte Javascript <br>- Remise de l'échappement et rechargement de la page avec `<script>alert('XSS')</script>` considéré comme texte brut comme resultat| | |
-| | 7 | | | |
+| 22:40 | 7 | Affichage du nombre d'équipements par état à l'aide d'une seule requête de regroupement | Trouver une solution pour afficher tous les états même si nombre d'équipement = 0 | utiliser `VALUES` directement dans une sous-requête pour créer un ensemble fixe de valeur des 3 différents états actuels et effectuer une jointure de l'ensemble avec la table equipements |
 
 ### Questions posées par le TP
 
@@ -111,13 +111,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
-- **Partie / niveau** : 
-- **Essai seul avant le prompt** : 
-- **Prompt envoyé** :
-- **Réponse retenue** :
-- **Réponse rejetée ou modifiée** :
-- **Vérification effectuée** :
-- **Apprentissage** :
+- **Partie / niveau** : Partie 7 / niveau 3
+- **Essai seul avant le prompt** : 10 min
+- **Prompt envoyé** : Comment définir un ensemble de valeurs fixes directement dans une requête SQL sqlite pour pouvoir l'utiliser comme une table et effectuer une jointure avec une table existante
+- **Réponse retenue** : placer VALUES directement dans une sous-requête. SQLite  nomme les colonnes column1, column2, etc selon le nombre de colonne  de VALUES
+- **Réponse rejetée ou modifiée** : l'utilisation de CTE m'a également été proposée mais cette notion et la syntaxe m'est encore un peu floue
+- **Vérification effectuée** : `RIGHT JOIN(VALUES('Disponible'), ('En panne'), ('Prêté')) AS temp` a été utilisé dans la requête et ces états sont maintenant tous affichés peu importe le nombre d'équipements 
+- **Apprentissage** : On peut directement utiliser VALUES dans une sous-requête pour pouvoir simuler un ensemble fixe
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
@@ -129,16 +129,16 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+| `GET /favicon.ico - Uncaught PDOException: SQLSTATE[HY000]: General error: 1 no such column: temp.etat in /home/randie/projets/m1-pret-materiel/seance-02/index.php:10`<br>`Stack trace:`<br>`#0 /home/randie/projets/m1-pret-materiel/seance-02/index.php(10): PDO->query()`<br>`#1 /home/randie/projets/m1-pret-materiel/seance-02/index.php(14): getNbEqParEtat()`<br>`#2 {main}`<br>`thrown in /home/randie/projets/m1-pret-materiel/seance-02/index.php on line 10` | `temp` est un ensemble créé dans une sous-requête avec `VALUES`. J'ai utilisé l'alias `temp(etat)`, car je pensais que ça indiquerait le nom de colonne en tant que `etat`, mais SQLite ne prend pas en charge cet alias | Utiliser `temp.column1`, car la colonne ne peut pas être renommée de cette manière dans cette sous-requête | Avec SQLite, utiliser `columnN` sans alias de colonne sur une sous-requête `VALUES` |
 
 ---
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-02/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : D
+- **Démarche suivie** : - Requête pour récupérer les etats avec le nombre d'équipement: utilisation de VALUES pour créer un ensemble temporaire que j'ai nommé temp contenant les 3 états; jointure de l'ensemble avec equipements (RIGHT JOIN) pour pouvoir obtenir tous les états même si nombre d'équipement de l'etat = 0; COUNT(id) utilisé pour le comptage; GROUP By temp.column1 pour grouper par tous les états. <br> - Affichage : Bouclage de la liste obtenue par la requête
+- **Résultat** (captures dans `journal/seance-02/captures/`) : Chaque état est affiché avec le nombre d'équipement correspondant
+- **Limites constatées** : Les états sont écrits en dur, si on ajoute un autre état, il faut également modifier la requête
 
 ---
 
