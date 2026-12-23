@@ -35,7 +35,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 21:54 | 2 | - Remplacement du tableau statique de la séance 1 en tableau alimenté par la base <br> - Pastille de couleur pour les états <br>- Message lorsque la liste des equipements est vide | | |
 | 06:30 | 3 | - Traitement de l'envoi du formulaire dans la même page formulaire.php <br>- Liste déroulante des équipements lue en base avec récuperation de ceux qui sont disponibles uniquement <br>- Préselection de l'equipement correspondant lorsque l'adresse inclu une variable equipement en get <br>- Validation des valeurs envoyées côté serveur lors de la soumission du formulaire (nom obligatoire, e-mail valide, deux dates obligatoires, retour prévu non antérieur à la sortie, équipement réellement disponible) <br>- Message d'alerte listant toutes les erreurs saisies que j'ai stocké en tableau et conservation des valeurs saisies dans le formulaire <br>- Enregistrement du prêt lorsque tout est valide et passage de l'equipement concerné à l'état Prêté <br>- Redirection vers `liste.php` lorsqu'un enregistrement a été effectué sans erreur <br>- Test effectué et message d'erreur affiché pour : Envoi du formulaire vide, puis avec un e-mail invalide, puis avec un retour antérieur à la sortie. <br>- Verification du changement d'état dans `liste.php` lorsque le prêt est valide <br>- Verification d'affichage de message d'erreur lorsque l'équipement n'est pas disponible en modifiant la valeur du champ `select` via `Inspecter (F12)` du navigateur | Temps consacré à la lecture et à la recherche dans les documentations pour rappel des notions. | |
 | 10:09 | 4 | - Affichage des détails (reference, designation, etat) et des historiques (plus récent en premier) d'un équipement dans detail.php dont l'identifiant est envoyé via get avec l'url `detail.php?id=`. La date de retour effective d'un prêt est affichée dans l'historique lorsque celle-ci existe <br>- Affichage de message d'erreur et renvoie de code HTTP 404 pour un identifiant invalide ou inexistant <br>- Le bouton "Emprunter" n'est affiché que si l'équipement est disponible et redirige vers `formulaire.php` avec l'équipement correspondant présélectionné | | |
-| | 5 | | | |
+| 18:40 | 5 | - Création de inc/header.php et inc/footer.php que toutes les pages utilisent <br>- Titre de page et lien actif de la navigation selon la page sans dupliquer le fichier | | |
 | | 6 | | | |
 | | 7 | | | |
 
@@ -55,7 +55,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
-> Réponse :
+> Réponse : 51 lignes (en-tête, navigation, pied de page avec script de changement de thème) sont répétées dans mes 3 fichiers (detail.php, formulaire.php, liste.php) <br> - La différence entre `include` et `require` est le fait qu'avec `include` si le fichier n'existe pas ou ne peut pas être chargé, PHP génère un avertissement et continue l'exécution du reste du code, tandis qu'avec `require` php génère une erreur et le code restant n'est pas executé <br> - header.php dépend de variables créées ailleurs, et rien ne garantit que chaque page les crée correctement.
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
