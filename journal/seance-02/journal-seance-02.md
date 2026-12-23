@@ -36,7 +36,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 06:30 | 3 | - Traitement de l'envoi du formulaire dans la même page formulaire.php <br>- Liste déroulante des équipements lue en base avec récuperation de ceux qui sont disponibles uniquement <br>- Préselection de l'equipement correspondant lorsque l'adresse inclu une variable equipement en get <br>- Validation des valeurs envoyées côté serveur lors de la soumission du formulaire (nom obligatoire, e-mail valide, deux dates obligatoires, retour prévu non antérieur à la sortie, équipement réellement disponible) <br>- Message d'alerte listant toutes les erreurs saisies que j'ai stocké en tableau et conservation des valeurs saisies dans le formulaire <br>- Enregistrement du prêt lorsque tout est valide et passage de l'equipement concerné à l'état Prêté <br>- Redirection vers `liste.php` lorsqu'un enregistrement a été effectué sans erreur <br>- Test effectué et message d'erreur affiché pour : Envoi du formulaire vide, puis avec un e-mail invalide, puis avec un retour antérieur à la sortie. <br>- Verification du changement d'état dans `liste.php` lorsque le prêt est valide <br>- Verification d'affichage de message d'erreur lorsque l'équipement n'est pas disponible en modifiant la valeur du champ `select` via `Inspecter (F12)` du navigateur | Temps consacré à la lecture et à la recherche dans les documentations pour rappel des notions. | |
 | 10:09 | 4 | - Affichage des détails (reference, designation, etat) et des historiques (plus récent en premier) d'un équipement dans detail.php dont l'identifiant est envoyé via get avec l'url `detail.php?id=`. La date de retour effective d'un prêt est affichée dans l'historique lorsque celle-ci existe <br>- Affichage de message d'erreur et renvoie de code HTTP 404 pour un identifiant invalide ou inexistant <br>- Le bouton "Emprunter" n'est affiché que si l'équipement est disponible et redirige vers `formulaire.php` avec l'équipement correspondant présélectionné | | |
 | 18:40 | 5 | - Création de inc/header.php et inc/footer.php que toutes les pages utilisent <br>- Titre de page et lien actif de la navigation selon la page sans dupliquer le fichier | | |
-| 20: 02 | 6 | Expérience A: <br>-Ajout d'un champ de recherche d'equipement par designation dans liste.php , via méthode get <br>- Requête sql construite directement en concatenant la valeur | | |
+| 20: 02 | 6 | Expérience A: <br>-Ajout d'un champ de recherche d'equipement par designation dans liste.php , via méthode get <br>- Requête sql construite directement en concatenant la valeur <br> Expérience B: <br>- Retirer l'echappement pour l'affichage du nom de l'emprunteur dans detail.php <br>- Enregistrement d'un prêt via le formulaire dont le nom de l'emprunteur est `<script>alert('XSS')</script>` <br>- Ouverture de la page d'équipement qui m'a directement affiché une alerte Javascript <br>- Remise de l'échappement et rechargement de la page avec `<script>alert('XSS')</script>` considéré comme texte brut comme resultat| | |
 | | 7 | | | |
 
 ### Questions posées par le TP
@@ -59,8 +59,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
-> Réponse :
-
+> Réponse : une requête préparée suffit pour protéger les requêtes SQL contre les injections SQL. En revanche, l'échappement HTML reste nécessaire lorsqu'on affiche des données provenant de l'utilisateur. Les deux protections ne sont pas interchangeables : elles répondent à deux problèmes de sécurité différents.
 ---
 
 ## 3. Tests du formulaire (partie 3)
@@ -88,11 +87,11 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 ### Expérience B : faille XSS
 
-- **Ligne de code sans échappement** :
-- **Valeur enregistrée** :
-- **Comportement observé dans la page** :
-- **Explication** :
-- **Correction appliquée et résultat** :
+- **Ligne de code sans échappement** : `<?= $h['emprunteur'] ?> · <?= e($h['date_sortie']) ?> <i class="bi bi-arrow-right"></i> <?= e($h['date_retour_prevue']) ?>`
+- **Valeur enregistrée** : `<script>alert('XSS')</script>`
+- **Comportement observé dans la page** : Une alerte javascript est affichée dès qu'on accède à la page de détail de l'éauipement concerné
+- **Explication** : sans l'échappement, `<script>alert('XSS')</script>` est considéré comme une vraie balise script et le code javascript à l'intérieur s'execute. L'échappement sert à transformer les caractères spéciaux HTML afin qu'ils soient affichés comme du texte
+- **Correction appliquée et résultat** : L'échappement a été remis et le script n'est plus executé car `<script>alert('XSS')</script>` est maintenant affiché comme texte brut
 
 ---
 
