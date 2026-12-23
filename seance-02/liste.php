@@ -2,7 +2,17 @@
     require __DIR__ . '/inc/db.php';
 
     $pdo = connecter();
-    $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+
+    $q = isset($_GET['q']) ? $_GET['q'] : null;
+
+    if($q) {
+        $stmt = $pdo->prepare("SELECT * from equipements WHERE designation=:q");
+        $stmt->execute(['q' => $q]);
+        $equipements = $stmt->fetchAll();
+    }
+    else {
+        $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+    }
 
     function getStateClass ($state) {
         $table_etat = ['Disponible' => 'table-success', 'Prêté' => 'table-warning', 'En panne' => 'table-danger'];
@@ -17,6 +27,12 @@
 ?>  
     <main class="container my-3">
         <h2>Équipements</h2>
+        <div class="my-3">
+            <form class="d-flex" role="search" action="liste.php" method="get">
+                <input class="form-control me-2" type="search" placeholder="Rechercher par designation" aria-label="Search" name="q" value="<?= $q; ?>"/>
+                <button class="btn btn-outline-primary" type="submit">Rechercher</button>
+            </form>
+        </div>
         <div class="table-responsive">
             <table class="table table-striped table-hover">
                 <thead>
