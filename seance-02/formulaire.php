@@ -28,7 +28,7 @@
             if(!$submit){
                 $errors[] = "L'insertion du prêt a echoué;";
             } else {
-                header('Location: liste.php');
+                header('Location: detail.php?id='.$eq_id);
             }
         } 
     }
@@ -56,7 +56,7 @@
         try {
             $pdo->beginTransaction();
 
-            insertPret($pdo, $emprunteur, $email, $eq_id, $date_sortie, $date_retour, $remarques);
+            $new_id = insertPret($pdo, $emprunteur, $email, $eq_id, $date_sortie, $date_retour, $remarques);
 
             changeEqState($pdo, $eq_id);
 

@@ -33,8 +33,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 |---|---|---|---|---|
 | 19:50 | 1 | - Consultation de la documentation `https://www.php.net/manual/fr/pdo.setattribute.php` et complétion des trous des 3 fichiers <br> - Execution de php init.php avec message annonçant 4 équipements <br>- Verification de data/pret.sqlite non tracé par git <br>- Relancement de php init.php | | |
 | 21:54 | 2 | - Remplacement du tableau statique de la séance 1 en tableau alimenté par la base <br> - Pastille de couleur pour les états <br>- Message lorsque la liste des equipements est vide | | |
-| | 3 | | | |
-| | 4 | | | |
+| 06:30 | 3 | - Traitement de l'envoi du formulaire dans la même page formulaire.php <br>- Liste déroulante des équipements lue en base avec récuperation de ceux qui sont disponibles uniquement <br>- Préselection de l'equipement correspondant lorsque l'adresse inclu une variable equipement en get <br>- Validation des valeurs envoyées côté serveur lors de la soumission du formulaire (nom obligatoire, e-mail valide, deux dates obligatoires, retour prévu non antérieur à la sortie, équipement réellement disponible) <br>- Message d'alerte listant toutes les erreurs saisies que j'ai stocké en tableau et conservation des valeurs saisies dans le formulaire <br>- Enregistrement du prêt lorsque tout est valide et passage de l'equipement concerné à l'état Prêté <br>- Redirection vers `liste.php` lorsqu'un enregistrement a été effectué sans erreur <br>- Test effectué et message d'erreur affiché pour : Envoi du formulaire vide, puis avec un e-mail invalide, puis avec un retour antérieur à la sortie. <br>- Verification du changement d'état dans `liste.php` lorsque le prêt est valide <br>- Verification d'affichage de message d'erreur lorsque l'équipement n'est pas disponible en modifiant la valeur du champ `select` via `Inspecter (F12)` du navigateur | Temps consacré à la lecture et à la recherche dans les documentations pour rappel des notions. | |
+| 10:09 | 4 | - Affichage des détails (reference, designation, etat) et des historiques (plus récent en premier) d'un équipement dans detail.php dont l'identifiant est envoyé via get avec l'url `detail.php?id=`. La date de retour effective d'un prêt est affichée dans l'historique lorsque celle-ci existe <br>- Affichage de message d'erreur et renvoie de code HTTP 404 pour un identifiant invalide ou inexistant <br>- Le bouton "Emprunter" n'est affiché que si l'équipement est disponible et redirige vers `formulaire.php` avec l'équipement correspondant présélectionné | | |
 | | 5 | | | |
 | | 6 | | | |
 | | 7 | | | |
@@ -51,7 +51,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
-> Réponse :
+> Réponse : Avec la redirection, l'actualisation de la page après un enregistrement nous donne un nouveau formulaire vide. Sans redirection, les dernières données soumises peuvent être renvoyées lors de l'actualisation de la page, ce qui peut entraîner des doublons
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
@@ -67,12 +67,12 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Test | Résultat observé | Conforme au cahier des charges ? |
 |---|---|---|
-| Formulaire vide | | |
-| E-mail invalide | | |
-| Retour antérieur à la sortie | | |
-| Prêt valide : prêt enregistré, état de l'équipement modifié | | |
-| Actualisation (F5) après enregistrement | | |
-| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | | |
+| Formulaire vide | En enlevant "required", un message d'erreurs indiquant les champs qui sont vides sont affichés, prêt non enregistré | Oui |
+| E-mail invalide | Un message d'erreur "L'email ... est invalide" est affiché, prêt non enregistré | Oui |
+| Retour antérieur à la sortie | Un message d'erreur "La date de retour prévue ne peut pas etre antérieure à la date de sortie" affiché, prêt non enregistré | Oui |
+| Prêt valide : prêt enregistré, état de l'équipement modifié | Prêt enregistré verifié via une requête en base "select * from prets;", état de l'équipement modifié verifié dans `liste.php` qui est bien "Prêté" | Oui |
+| Actualisation (F5) après enregistrement | On est redirigé vers `liste.php` donc rien n'est conservé, un nouvel accès à `formulaire.php` nous donne un tout nouveau formulaire vide | Oui |
+| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | Message d'erreur "L'equipement n'est pas disponible" affiché, prêt non enregistré | Oui |
 
 ---
 
@@ -112,8 +112,8 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** :
+- **Partie / niveau** : 
+- **Essai seul avant le prompt** : 
 - **Prompt envoyé** :
 - **Réponse retenue** :
 - **Réponse rejetée ou modifiée** :
