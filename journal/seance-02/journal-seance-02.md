@@ -5,7 +5,7 @@
 | **Numéro ETU** | ETU003331 |
 | **Nom et prénom** | RANAIVOSON Miora Randie |
 | **Date** | 22/12/2026 |
-| **Durée réelle** | |
+| **Durée réelle** | 5h30 |
 | **Dépôt public** | https://github.com/randieranaivoson/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
 | **Dernier commit** | |
@@ -146,59 +146,59 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 **1. Différence entre GET et POST, avec un usage de chacun dans l'application**
 
-> 
+> Avec GET, les données sont visibles et envoyées dans l'URL tandis qu'avec POST les données sont envoyées dans le corps de la requête
 
 **2. Pourquoi une requête préparée plutôt qu'une concaténation ?**
 
-> 
+> Une requête préparée plutôt qu'une concaténation permet d'éviter les injections SQL
 
 **3. Rôle de `htmlspecialchars`, et faille évitée**
 
-> 
+> `htmlspecialchars` permet d'afficher les caractères spéciaux et d'interpreter le html en tant que texte brut, ce qui permet d'éviter une faille XSS.
 
 **4. Pourquoi rediriger après un POST réussi ?**
 
-> 
+> Rediriger après un POST réussi pour pouvoir éviter une possiblité de nouvelle soumission des mêmes données qui viennent d'être insérées, donc éviter des doublons
 
 **5. Différence entre `include` et `require`**
 
-> 
+> `include` donne seulement un avertissement et continue d'executer le reste du code lorsque le fichier concerné est inexistant ou ne peut être chargé, tandis que `require` renvoit une erreur fatale et arrête l'execution du code
 
 **6. Deux défauts de l'organisation actuelle du code (une page, un fichier)**
 
-> 
+> - L'organisation actuelle du code entraîne certaines duplications <br> - Traitement et métier non séparés de l'affichage
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
+- **Une notion maintenant claire** : Nécessité de htmlspecialchars et les failles XSS
+- **Une notion encore floue** : 
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Part du travail assistée par l'IA** (estimation en %) : 30
 - **Trois répétitions ou défauts repérés dans mon code actuel** (pour la séance 3) :
-  1.
-  2.
-  3.
+  1. Je ne peux pas importer uniquement une fonction d'un fichier qui m'est utile dans un autre fichier
+  2. Les états Disponible, Prêté, en panne sont écrits en dur à plusieurs endroits: en renommer ou ajouter oblige à modifier chacun d'eux
+  3. Requêtes, logique et affichage dans un même fichier, plus le projet grandit plus le code sera long
 - **Question à poser en début de séance 3** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☐ |
-| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | ☐ |
-| Requêtes préparées | ☐ | ☐ | ☐ | ☐ |
-| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☐ |
-| Échappement et failles XSS | ☐ | ☐ | ☐ | ☐ |
+| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☒  | ☐ |
+| Connexion et requêtes avec PDO | ☐ | ☐ | ☒  | ☐ |
+| Requêtes préparées | ☐ | ☐ | ☐ | ☒  |
+| Traitement d'un formulaire POST | ☐ | ☐ | ☒  | ☐ |
+| Échappement et failles XSS | ☐ | ☐ | ☒  | ☐ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php` recrée la base sans erreur
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-02/` du dépôt public
+- [ . ] `php init.php` recrée la base sans erreur
+- [ . ] Numéro ETU renseigné en tête de journal
+- [ . ] Journal placé dans `journal/seance-02/` du dépôt public
 - [ ] Captures dans `journal/seance-02/captures/`
-- [ ] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés
-- [ ] Tag `seance-02` créé et poussé
+- [ . ] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés
+- [ . ] Tag `seance-02` créé et poussé
