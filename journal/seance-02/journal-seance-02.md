@@ -8,7 +8,7 @@
 | **Durée réelle** | 5h30 |
 | **Dépôt public** | https://github.com/randieranaivoson/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
-| **Dernier commit** | |
+| **Dernier commit** | seance 2 termine |
 | **Système et version de PHP** | Windows (WSL) - PHP 8.5.4 |
 
 ---
@@ -199,6 +199,6 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 - [ . ] `php init.php` recrée la base sans erreur
 - [ . ] Numéro ETU renseigné en tête de journal
 - [ . ] Journal placé dans `journal/seance-02/` du dépôt public
-- [ ] Captures dans `journal/seance-02/captures/`
+- [ . ] Captures dans `journal/seance-02/captures/`
 - [ . ] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés
 - [ . ] Tag `seance-02` créé et poussé
