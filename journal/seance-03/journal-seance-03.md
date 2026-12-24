@@ -38,7 +38,7 @@ Comparaison avec le code actuel : les trois défauts sont encore présents, car 
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| 08:30 | 1 | Partie 1.1 Observation de la requête: <br> - Création de public/index.php et visite de `/`, `/equipements`, `/equipements/3?q=cam` et `/n-importe-quoi` <br> - On constate que seul Méthode reste identique pour ces adresses, URI, Chemin, Requête changent. URI contient l'adresse demandée, Chemin contient uniquement la ressource (c'est à dire l'adresse sans les paramètres de la requête) et Requête correspond uniquement aux paramètres de la requête<br> Partie 1.2: complétion la fonction qui renvoie le chemin demandé sans paramètres ni barre finale grâce à rtrim <br> Partie 1.3 <br>- Declaration des constantes `RACINE`, `DB_FILE` et `NOM_APPLICATION` dans `src/config.php`<br>- Utilisation de variable static dans src/db.php pour que la connexion ne soit ouverte qu'une seule fois par requête  | | |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -49,7 +49,7 @@ Comparaison avec le code actuel : les trois défauts sont encore présents, car 
 
 **Partie 1 : quelle différence de comportement entre `/equipements` et `/equipements/` avant et après `rtrim` ? Pourquoi `public/` est-il passé en racine du serveur plutôt que `seance-03/` ?**
 
-> Réponse :
+> Réponse : Avant rtrim `/equipements` et `/equipements/` sont considérés comme des chemins différents à cause du `/` à la fin. rtrim enlève `/` et les 2 sont considérés comme même chemin alors. <br> `public/` est passé en racine du serveur plutôt que `seance-03` car index.php s'y trouve maintenant
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
