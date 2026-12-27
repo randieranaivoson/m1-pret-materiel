@@ -39,6 +39,7 @@ function vue($gabarit, $donnees = [], $titre = '') {
 
 function rediriger($chemin) {
     header('Location: ' . url($chemin));
+    exit;
 }
 
 function erreur($code, $message) {
@@ -50,6 +51,8 @@ function erreur($code, $message) {
         'message' => $message,
         'code' => $code
     ], '');
+
+    exit;
 }
 
 function menu_classe_active($prefix){

@@ -41,7 +41,7 @@ Comparaison avec le code actuel : les trois défauts sont encore présents, car 
 | 08:30 | 1 | Partie 1.1 Observation de la requête: <br> - Création de public/index.php et visite de `/`, `/equipements`, `/equipements/3?q=cam` et `/n-importe-quoi` <br> - On constate que seul Méthode reste identique pour ces adresses, URI, Chemin, Requête changent. URI contient l'adresse demandée, Chemin contient uniquement la ressource (c'est à dire l'adresse sans les paramètres de la requête) et Requête correspond uniquement aux paramètres de la requête<br> Partie 1.2: complétion la fonction qui renvoie le chemin demandé sans paramètres ni barre finale grâce à rtrim <br> Partie 1.3 <br>- Declaration des constantes `RACINE`, `DB_FILE` et `NOM_APPLICATION` dans `src/config.php`<br>- Utilisation de variable static dans src/db.php pour que la connexion ne soit ouverte qu'une seule fois par requête  | | |
 | 17:00 | 2 | - Complétion des trous dans src/routes.php et src/router.php <br> - Création de fonctions provisoires dans src/actions.php pour afficher leur nom et la valeur du paramètre reçu <br> - Test des routes : /, /equipements, /equipements/3, /equipements/abc, /prets/nouveau, et un POST vers /equipements avec curl -X POST localhost:8000/equipements | | |
 | 18:30 | 3 | - Implémentation des fonctions e(), classe_etat(), url(), vue(), rediriger(), erreur(), chemin_courant() dans src/helpers.php <br> - Implémentation d'une fonction par route dans src/actions.php <br> - La mise en page commune est maintenant dans layout.php qui affiche directement la variable $contenu <br> - Création d'une fonction menu_classe_active pour determiner le menu actif à partir du chemin courant <br> - Déplacement du code page par page avec suppression des anciens fichiers, les verifications des liens et test des routes <br> - Rajout du bouton de retour de pret dans la page de detail <br> - Mise à jour de init.php pour utiliser src/config.php et src/db.php| | |
-| | 4 | | | |
+| 22:45 | 4 | Test des routeurs avec curl | Une mauvaise méthode donnait une erreur 404 et non 405 | Rajout de `exit;` dans la fonction erreur($code, $message), qui a été oublié, de ce fait le reste du script (la ligne `erreur(404, 'Page introuvable.');`) était encore executée  |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -69,15 +69,15 @@ Comparaison avec le code actuel : les trois défauts sont encore présents, car 
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `GET /` | | |
-| `GET /equipements/` | | |
-| `GET /equipements/3?q=x` | | |
-| `GET /equipements/999` | | |
-| `GET /equipements/abc` | | |
-| `POST /equipements` | | |
-| `GET /prets/3/retour` | | |
-| `POST /prets/3/retour` (prêt déjà rendu) | | |
-| `GET /index.php` | | |
+| `GET /` | HTTP/1.1 200 OK, page d'accueil | Oui |
+| `GET /equipements/` | HTTP/1.1 200 OK, page de liste des equipements | Oui |
+| `GET /equipements/3?q=x` | HTTP/1.1 200 OK, page de detail de l'équipement avec id 3 | Oui |
+| `GET /equipements/999` | HTTP/1.1 404 Not Found | Oui, pas d'équipement avec id 999 |
+| `GET /equipements/abc` | HTTP/1.1 404 Not Found | Oui |
+| `POST /equipements` | HTTP/1.1 404 Not Found | Non, devrait être 405 car un lien avec methode GET existe |
+| `GET /prets/3/retour` | HTTP/1.1 404 Not Found | Non, doit être 405 |
+| `POST /prets/3/retour` (prêt déjà rendu) | HTTP/1.1 409 Conflict | Oui |
+| `GET /index.php` | HTTP/1.1 404 Not Found | Oui |
 
 ---
 
