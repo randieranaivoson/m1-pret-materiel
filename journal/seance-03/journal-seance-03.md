@@ -4,7 +4,7 @@
 |---|---|
 | **Numéro ETU** | ETU003331 |
 | **Nom et prénom** | RANAIVOSON Miora Randie |
-| **Date** | 24/12/2026 |
+| **Date** | 27/12/2026 |
 | **Durée réelle** | |
 | **Dépôt public** | https://github.com/randieranaivoson/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
@@ -39,7 +39,7 @@ Comparaison avec le code actuel : les trois défauts sont encore présents, car 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 08:30 | 1 | Partie 1.1 Observation de la requête: <br> - Création de public/index.php et visite de `/`, `/equipements`, `/equipements/3?q=cam` et `/n-importe-quoi` <br> - On constate que seul Méthode reste identique pour ces adresses, URI, Chemin, Requête changent. URI contient l'adresse demandée, Chemin contient uniquement la ressource (c'est à dire l'adresse sans les paramètres de la requête) et Requête correspond uniquement aux paramètres de la requête<br> Partie 1.2: complétion la fonction qui renvoie le chemin demandé sans paramètres ni barre finale grâce à rtrim <br> Partie 1.3 <br>- Declaration des constantes `RACINE`, `DB_FILE` et `NOM_APPLICATION` dans `src/config.php`<br>- Utilisation de variable static dans src/db.php pour que la connexion ne soit ouverte qu'une seule fois par requête  | | |
-| | 2 | | | |
+| 17:00 | 2 | - Complétion des trous dans src/routes.php et src/router.php <br> - Création de fonctions provisoires dans src/actions.php pour afficher leur nom et la valeur du paramètre reçu <br> - Test des routes : /, /equipements, /equipements/3, /equipements/abc, /prets/nouveau, et un POST vers /equipements avec curl -X POST localhost:8000/equipements | | |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -53,7 +53,7 @@ Comparaison avec le code actuel : les trois défauts sont encore présents, car 
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
-> Réponse :
+> Réponse : l'opérateur `...` décompose le tableau en arguments. <br> - On distingue 404 et 405 pour pouvoir distinguer si c'est la ressource qui n'existe pas ou la méthode qui n'est pas autorisée. <br> - L'intérêt de convertir les paramètres en int est de garantir que les valeurs transmises aux fonctions soient bien des nombres entiers et non des chaînes de caractères
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
