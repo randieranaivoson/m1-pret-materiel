@@ -40,7 +40,7 @@ Comparaison avec le code actuel : les trois défauts sont encore présents, car 
 |---|---|---|---|---|
 | 08:30 | 1 | Partie 1.1 Observation de la requête: <br> - Création de public/index.php et visite de `/`, `/equipements`, `/equipements/3?q=cam` et `/n-importe-quoi` <br> - On constate que seul Méthode reste identique pour ces adresses, URI, Chemin, Requête changent. URI contient l'adresse demandée, Chemin contient uniquement la ressource (c'est à dire l'adresse sans les paramètres de la requête) et Requête correspond uniquement aux paramètres de la requête<br> Partie 1.2: complétion la fonction qui renvoie le chemin demandé sans paramètres ni barre finale grâce à rtrim <br> Partie 1.3 <br>- Declaration des constantes `RACINE`, `DB_FILE` et `NOM_APPLICATION` dans `src/config.php`<br>- Utilisation de variable static dans src/db.php pour que la connexion ne soit ouverte qu'une seule fois par requête  | | |
 | 17:00 | 2 | - Complétion des trous dans src/routes.php et src/router.php <br> - Création de fonctions provisoires dans src/actions.php pour afficher leur nom et la valeur du paramètre reçu <br> - Test des routes : /, /equipements, /equipements/3, /equipements/abc, /prets/nouveau, et un POST vers /equipements avec curl -X POST localhost:8000/equipements | | |
-| | 3 | | | |
+| 18:30 | 3 | - Implémentation des fonctions e(), classe_etat(), url(), vue(), rediriger(), erreur(), chemin_courant() dans src/helpers.php <br> - Implémentation d'une fonction par route dans src/actions.php <br> - La mise en page commune est maintenant dans layout.php qui affiche directement la variable $contenu <br> - Création d'une fonction menu_classe_active pour determiner le menu actif à partir du chemin courant <br> - Déplacement du code page par page avec suppression des anciens fichiers, les verifications des liens et test des routes <br> - Rajout du bouton de retour de pret dans la page de detail <br> - Mise à jour de init.php pour utiliser src/config.php et src/db.php| | |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -57,7 +57,7 @@ Comparaison avec le code actuel : les trois défauts sont encore présents, car 
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
-> Réponse :
+> Réponse : Seul index.php est accessible. <br> Chaque ancienne page répétait l'inclusion des fichiers communs, la connexion à la base, l'inclusion de la mise en page avec header et footer 
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
@@ -96,13 +96,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
+- **Partie / niveau** : Partie 3 / Niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : 15 min, l'utilisation des fonctions de tampon ne m'était pas claire
+- **Prompt envoyé** : Expliquez moi ce qu'est un tampon et à quoi servent les fonctions `ob_start` et `ob_get_clean` en php
+- **Réponse retenue (résumé)** : En PHP, un tampon (buffer) est un espace de stockage temporaire en mémoire qui permet de conserver les contenus générés (HTML, texte, etc.) avant de les envoyer au navigateur. La fonction ob_start() permet de démarrer ce tampon afin de capturer les sorties PHP au lieu de les afficher immédiatement, tandis que ob_get_clean() permet de récupérer tout le contenu capturé dans une variable, puis de vider et fermer le tampon pour éviter de capturer involontairement d'autres contenus.
 - **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Vérification effectuée (documentation, test, relecture du code)** : documentation: https://www.php.net/manual/fr/function.ob-start.php
+- **Apprentissage (une phrase, avec vos mots)** : ob_start stocke le contenu en mémoire, ob_get_clean le recupère dans une variable puis vide la mémoire
 
 ### Échange n° 2
 
