@@ -42,7 +42,7 @@ Comparaison avec le code actuel : les trois défauts sont encore présents, car 
 | 17:00 | 2 | - Complétion des trous dans src/routes.php et src/router.php <br> - Création de fonctions provisoires dans src/actions.php pour afficher leur nom et la valeur du paramètre reçu <br> - Test des routes : /, /equipements, /equipements/3, /equipements/abc, /prets/nouveau, et un POST vers /equipements avec curl -X POST localhost:8000/equipements | | |
 | 18:30 | 3 | - Implémentation des fonctions e(), classe_etat(), url(), vue(), rediriger(), erreur(), chemin_courant() dans src/helpers.php <br> - Implémentation d'une fonction par route dans src/actions.php <br> - La mise en page commune est maintenant dans layout.php qui affiche directement la variable $contenu <br> - Création d'une fonction menu_classe_active pour determiner le menu actif à partir du chemin courant <br> - Déplacement du code page par page avec suppression des anciens fichiers, les verifications des liens et test des routes <br> - Rajout du bouton de retour de pret dans la page de detail <br> - Mise à jour de init.php pour utiliser src/config.php et src/db.php| | |
 | 22:45 | 4 | Test des routeurs avec curl | Une mauvaise méthode donnait une erreur 404 et non 405 | Rajout de `exit;` dans la fonction erreur($code, $message), qui a été oublié, de ce fait le reste du script (la ligne `erreur(404, 'Page introuvable.');`) était encore executée  |
-| | 5 | | | |
+| 23:15 | 5 | Déplacement temporaire de `data/pret.sqlite` dans `public/` et changement de `DB_FILE`, relancement du serveur: le fichier `pret.sqlite` est alors téléchargé. <br> - Test de http://localhost:8000/src/db.php, http://localhost:8000/templates/layout.php et http://localhost:8000/data/pret.sqlite qui donnaient tous un code 404 <br> - Remise de la base dans `data/` et retablissement de `DB_FILE`| | |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -61,7 +61,7 @@ Comparaison avec le code actuel : les trois défauts sont encore présents, car 
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
-> Réponse :
+> Réponse : Les fichiers de configuration, les mots de passe et les bases de données ne doivent jamais être exposés, ici hors du dossier public.
 
 ---
 
@@ -83,10 +83,10 @@ Comparaison avec le code actuel : les trois défauts sont encore présents, car 
 
 ## 4. Expérience de la partie 5 : exposer la base
 
-- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** :
-- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** :
-- **Explication du risque** :
-- **Règle d'architecture retenue** :
+- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** : code 200, le navigateur telecharge le fichier
+- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** : 404 pour les 3 adresses
+- **Explication du risque** : Un fichier placé dans `public/` (dossier exposé au navigateur) peut être téléchargé par n'importe qui. Ici, le déplacement de la base dans public/ a été testé, ce qui permet à une personne d'obtenir alors toutes les données en base directement sans passer par des vérifications ou contrôles.
+- **Règle d'architecture retenue** : La configuration, les mots de passe, et les bases de données restent en dehors du dossier qui est exposé au navigateur.
 
 ---
 
