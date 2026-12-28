@@ -141,60 +141,60 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Définissez le point d'entrée unique et indiquez le problème de la séance 2 qu'il résout**
 
-> 
+> Un point d'entrée unique signifie que toutes les requêtes passent par un seul fichier. En séance 2, chaque fichier php était exposé au navigateur, alors que maitenant tout passe par un point d'entrée unique et les fichiers qui se trouvent uniquement dans le dossier public sont exposés.
 
 **2. Pourquoi `public/` est-il le seul dossier exposé par le serveur ?**
 
-> 
+> Parce que c'est ce qui est configuré via la commande `php -S localhost:8000 -t public`
 
 **3. Que contient `$_SERVER['REQUEST_URI']` et comment isole-t-on le chemin ?**
 
-> 
+> `$_SERVER['REQUEST_URI']`  contient l'adresse demandé. Pour isoler le chemin, on utilise parse_url.
 
 **4. Quelle différence entre une erreur 404 et une erreur 405 ?**
 
-> 
+> Une erreur 404 indique que l'adresse est vraiment introuvable tandis qu'une erreur 405 indique que l'adresse existe mais la méthode de la requpete n'est pas la bonne.
 
 **5. Quel est le rôle de `ob_start()` et `ob_get_clean()` dans la fonction `vue()` ?**
 
-> 
+> ob_start() démarre la mise en mémoire du tampon : le rendu est stocké an mémoire au lieu d'être envoyé directement au navigateur. ob_get_clean() récupère ce contenu qui peut être placé dans une variable, puis ferme le tampon.
 
 **6. Deux défauts de l'organisation actuelle (fonctions globales, SQL dans les actions...)**
 
-> 
+> - Les actions contiennent directement le SQL, en plus de lire la requête et de préparer la vue <br> - Les fonctions sont déclarées globalement 
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
+- **Une notion maintenant claire** : L'utilisation des expression regex
 - **Une notion encore floue** :
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Part du travail assistée par l'IA** (estimation en %) : 20
 - **Trois limites de mon code actuel (pour la séance 4)** :
-  1.
-  2.
-  3.
+  1. Logique de traitement et d'accès aux données mélangés dans actions.php
+  2. Les fonctions de l'application sont déclarées globalement dans plusieurs fichiers, qui peut rendre le code difficile à organiser et à faire évoluer.
+  3. Absence de structure par objet : le code utilise principalement des fonctions au lieu de classes et d'objets, organisation et réutilisation du code plus difficile.
 - **Question à poser en début de séance 4** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | ☐ |
-| Écrire une expression régulière simple | ☐ | ☐ | ☐ | ☐ |
-| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | ☐ | ☐ |
-| Notions de sécurité d'un serveur web | ☐ | ☐ | ☐ | ☐ |
+| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☒ | ☐ |
+| Écrire une expression régulière simple | ☐ | ☐ | ☒ | ☐ |
+| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☒ | ☐ |
+| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | ☒ | ☐ |
+| Notions de sécurité d'un serveur web | ☐ | ☐ | ☒ | ☐ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application
-- [ ] Aucun fichier PHP hors de `public/index.php` n'est accessible directement
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-03/` du dépôt public
-- [ ] Captures dans `journal/seance-03/captures/`
-- [ ] Sources placées dans `seance-03/`, commits poussés
-- [ ] Tag `seance-03` créé et poussé
+- [ . ] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application
+- [ . ] Aucun fichier PHP hors de `public/index.php` n'est accessible directement
+- [ . ] Numéro ETU renseigné en tête de journal
+- [ . ] Journal placé dans `journal/seance-03/` du dépôt public
+- [ . ] Captures dans `journal/seance-03/captures/`
+- [ . ] Sources placées dans `seance-03/`, commits poussés
+- [ . ] Tag `seance-03` créé et poussé
