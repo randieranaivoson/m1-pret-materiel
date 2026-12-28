@@ -34,7 +34,7 @@ La limite: Logique de traitement et d'accès aux données mélangés dans action
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| 08:35 | 1 | -Complétion des trous de `app/Core/Database.php` et `app/Models/Equipement.php` <br> - Implémentation des méthodes `tous(string $recherche = '')`, `disponibles()`, `estDisponible(int $id)`, `decompte()` dans `app/Models/Equipement.php` | | |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -45,7 +45,7 @@ La limite: Logique de traitement et d'accès aux données mélangés dans action
 
 **Partie 1 : que signifie `static` devant une méthode ? Pourquoi la connexion est-elle conservée dans une propriété statique ? Quelle différence entre `self::` et `$this->` ?**
 
-> Réponse :
+> Réponse : `static` devant une méthode sert à préciser que la fonction est statique, c'est à dire que la fonction est propre à la classe et peut être appelée sans créer un objet. <br> - La connexion est conservée dans une propriété statique pour avoir qu'une seule connexion par requête peu importe le nombre d'appel à la fonction. <br> - `self::` sert à appeler une fonction ou attribut statique et `$this->` sert à appeler une fonction ou attribut propre à un objet
 
 **Partie 2 : quand PHP appelle-t-il la fonction du chargeur ? Que se passe-t-il si le nom du fichier ne correspond pas au nom de la classe ?**
 
