@@ -3,7 +3,8 @@ function repartir(string $methode, string $chemin, array $routes): void
 {
     $chemin_connu = false;
 
-    foreach ($routes as [$methode_route, $motif, $action]) {
+    foreach ($routes as [$methode_route, $expression, $action]) {
+        $motif = construire_motif($expression);
         if (preg_match($motif, $chemin, $trouve) !== 1) {
             continue;
         }

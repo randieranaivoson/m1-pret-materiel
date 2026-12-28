@@ -67,4 +67,11 @@ function menu_classe_active($prefix){
     }
     return '';
 }
+
+function construire_motif($route){
+    $expression = preg_replace('#{\w+}#', '(\d+)', $route);
+
+    $motif = "#^".$expression."$#";
+    return $motif;
+}
 ?>

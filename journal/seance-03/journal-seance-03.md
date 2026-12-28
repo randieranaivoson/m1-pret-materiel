@@ -43,7 +43,7 @@ Comparaison avec le code actuel : les trois défauts sont encore présents, car 
 | 18:30 | 3 | - Implémentation des fonctions e(), classe_etat(), url(), vue(), rediriger(), erreur(), chemin_courant() dans src/helpers.php <br> - Implémentation d'une fonction par route dans src/actions.php <br> - La mise en page commune est maintenant dans layout.php qui affiche directement la variable $contenu <br> - Création d'une fonction menu_classe_active pour determiner le menu actif à partir du chemin courant <br> - Déplacement du code page par page avec suppression des anciens fichiers, les verifications des liens et test des routes <br> - Rajout du bouton de retour de pret dans la page de detail <br> - Mise à jour de init.php pour utiliser src/config.php et src/db.php| | |
 | 22:45 | 4 | Test des routeurs avec curl | Une mauvaise méthode donnait une erreur 404 et non 405 | Rajout de `exit;` dans la fonction erreur($code, $message), qui a été oublié, de ce fait le reste du script (la ligne `erreur(404, 'Page introuvable.');`) était encore executée  |
 | 23:15 | 5 | Déplacement temporaire de `data/pret.sqlite` dans `public/` et changement de `DB_FILE`, relancement du serveur: le fichier `pret.sqlite` est alors téléchargé. <br> - Test de http://localhost:8000/src/db.php, http://localhost:8000/templates/layout.php et http://localhost:8000/data/pret.sqlite qui donnaient tous un code 404 <br> - Remise de la base dans `data/` et retablissement de `DB_FILE`| | |
-| | 6 | | | |
+| 06:15 | 6 | - Ecriture des routes sous la forme `/equipements/{id}` <br> - Création d'une fonction `construire_motif` dans helpers.php qui prend la route et remplace les expressions comme entre `{}` grace à preg_replace, puis retourne le motif en ajoutant les délimiteurs `"#^"` et `$#`. Cette fonction est ensuite appelée dans la fonction repartir(string $methode, string $chemin, array $routes) avant le preg_match | | |
 
 ### Questions posées par le TP
 
@@ -130,10 +130,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-03/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : A
+- **Démarche suivie** : - Écriture des routes de la forme `/equipements/{id}`. <br> - Création de la fonction `construire_motif()` dans `helpers.php`. Elle remplace `{id}` par `(\d+)`, et ajoute le début et la fin du motif (`#^` et `$#`). <br> - Appel de cette fonction dans `repartir()`, avant de comparer la route avec l'adresse demandée. 
+- **Résultat** (captures dans `journal/seance-03/captures/`) : Le routeur construit automatiquement le motif à partir de la route (`/equipements/{id}` devient `#^/equipements/(\d+)$#`).
+- **Limites constatées** : - Seuls les paramètres numériques sont acceptés : une route comme `/categories/{slug}` ne fonctionnerait pas avec du texte.
 
 ---
 
