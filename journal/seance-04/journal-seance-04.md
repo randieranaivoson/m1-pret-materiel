@@ -37,7 +37,7 @@ La limite: Logique de traitement et d'accès aux données mélangés dans action
 | 08:35 | 1 | -Complétion des trous de `app/Core/Database.php` et `app/Models/Equipement.php` <br> - Implémentation des méthodes `tous(string $recherche = '')`, `disponibles()`, `estDisponible(int $id)`, `decompte()` dans `app/Models/Equipement.php` | | |
 | 09:00 | 2 | - Complétion des trous dans  `app/autoload.php` et `public/index.php` et déplacement de `config.php` dans `config/` <br> - Ecriture d'un script essai.php qui appelle `Equipement::tous()` et affiche le resultat avec `print_r` <br> - Correction de ma fonction tous(), mon bloc else contenait encore la condition `WHERE designation LIKE :recherche` <br> - Adaptation des chemins des imports dans `init.php` <br> - Lancement de init.php puis essai.php qui affiche bien la liste des équipements, suppression de essai.php  | | |
 | 16:45 | 3 | - Implémentation des fonctions `methode()`, `chemin()`, `get($cle)`, `post($cle)` dans app/Core/Request.php <br> - Implémentation des fonctions `vue()`, `rediriger()`, `erreur()`dans app/Core/Controller.php <br> - Implémentation de `repartir($request)` dans app/Core/Router.php avec la classe qui a comme attribut la table des routes <br> - Declaration de la table des routes dans `config/routes.php` <br> - Création de AccueilController avec la méthode index() <br> - Création de EquipementController avec les méthodes liste(), detail($id) <br> - Création de app/Models/Pret avec les méthode `deEquipement($id)`, `valider($valeurs)`, `enregistrer($valeurs)`, `rendre($id)` <br> - Création de PretController avec les méthodes formulaire(), enregistrer(), retour($id) <br> - Le déplacement des fichiers depuis `templates/` vers `app/Views` a été fait petit à petit lors du test de chaque route, puis le dossier a été supprimé. <br> - `src/` a également été supprimé, le contenu de helpers a été adapté et placé dans `app/helpers.php` | | |
-| | 4 | | | |
+| 22:00 | 4 | Ecriture du script dans `tests/modeles.php`: - définition de `DB_FILE` vers un fichier temporaire avant d'inclure config.php <br> - Creation de la base avec schema.sql <br> - Definition de la fonction `verifier(bool $condition, string $message)` qui affiche OK ou ÉCHEC <br> - Verification des comportements: tous avec et sans recherche, trouver d'un identifiant existant et inexistant, disponibles, valider avec un cas valide, un e-mail invalide et un équipement déjà prêté, enregistrer suivi du changement d'état, rendre suivi du retour à « Disponible » <br> - Rajout de code pour suppression de la base temporaire et code de sortie | | |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -57,7 +57,7 @@ La limite: Logique de traitement et d'accès aux données mélangés dans action
 
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 
-> Réponse :
+> Réponse : - Les vues: on ne peut pas verifier le rendu visuel des pages <br> - Les redirections dans les controllers
 
 **Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
 
