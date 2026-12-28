@@ -35,7 +35,7 @@ La limite: Logique de traitement et d'accès aux données mélangés dans action
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 08:35 | 1 | -Complétion des trous de `app/Core/Database.php` et `app/Models/Equipement.php` <br> - Implémentation des méthodes `tous(string $recherche = '')`, `disponibles()`, `estDisponible(int $id)`, `decompte()` dans `app/Models/Equipement.php` | | |
-| | 2 | | | |
+| 09:00 | 2 | - Complétion des trous dans  `app/autoload.php` et `public/index.php` et déplacement de `config.php` dans `config/` <br> - Ecriture d'un script essai.php qui appelle `Equipement::tous()` et affiche le resultat avec `print_r` <br> - Correction de ma fonction tous(), mon bloc else contenait encore la condition `WHERE designation LIKE :recherche` <br> - Adaptation des chemins des imports dans `init.php` <br> - Lancement de init.php puis essai.php qui affiche bien la liste des équipements, suppression de essai.php  | | |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -49,7 +49,7 @@ La limite: Logique de traitement et d'accès aux données mélangés dans action
 
 **Partie 2 : quand PHP appelle-t-il la fonction du chargeur ? Que se passe-t-il si le nom du fichier ne correspond pas au nom de la classe ?**
 
-> Réponse :
+> Réponse : La fonction du chargeur est appelée lorsqu'une classe est utiliséé sans avoir été chargée. <br> - Si le nom du fichier ne correspond pas au nom de la classe, le fichier sera introuvable avec la ligne `is_file($chemin)` qui retournera false donc la classe ne sera pas chargée 
 
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 

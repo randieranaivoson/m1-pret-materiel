@@ -1,5 +1,5 @@
 <?php
-namespace App\___;
+namespace App\Models;
 
 use App\Core\Database;
 use PDO;
@@ -19,7 +19,7 @@ class Equipement
             $stmt = Database::connexion()->prepare('SELECT * FROM equipements WHERE designation LIKE :recherche ORDER BY reference');
             $stmt->execute([':recherche' => "%".$recherche."%"]);
         } else {
-            $stmt = Database::connexion()->query('SELECT * FROM equipements WHERE designation LIKE :recherche ORDER BY reference');
+            $stmt = Database::connexion()->query('SELECT * FROM equipements ORDER BY reference');
         }
         return $stmt->fetchAll();
     }
