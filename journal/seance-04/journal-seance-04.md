@@ -36,7 +36,7 @@ La limite: Logique de traitement et d'accès aux données mélangés dans action
 |---|---|---|---|---|
 | 08:35 | 1 | -Complétion des trous de `app/Core/Database.php` et `app/Models/Equipement.php` <br> - Implémentation des méthodes `tous(string $recherche = '')`, `disponibles()`, `estDisponible(int $id)`, `decompte()` dans `app/Models/Equipement.php` | | |
 | 09:00 | 2 | - Complétion des trous dans  `app/autoload.php` et `public/index.php` et déplacement de `config.php` dans `config/` <br> - Ecriture d'un script essai.php qui appelle `Equipement::tous()` et affiche le resultat avec `print_r` <br> - Correction de ma fonction tous(), mon bloc else contenait encore la condition `WHERE designation LIKE :recherche` <br> - Adaptation des chemins des imports dans `init.php` <br> - Lancement de init.php puis essai.php qui affiche bien la liste des équipements, suppression de essai.php  | | |
-| | 3 | | | |
+| 16:45 | 3 | - Implémentation des fonctions `methode()`, `chemin()`, `get($cle)`, `post($cle)` dans app/Core/Request.php <br> - Implémentation des fonctions `vue()`, `rediriger()`, `erreur()`dans app/Core/Controller.php <br> - Implémentation de `repartir($request)` dans app/Core/Router.php avec la classe qui a comme attribut la table des routes <br> - Declaration de la table des routes dans `config/routes.php` <br> - Création de AccueilController avec la méthode index() <br> - Création de EquipementController avec les méthodes liste(), detail($id) <br> - Création de app/Models/Pret avec les méthode `deEquipement($id)`, `valider($valeurs)`, `enregistrer($valeurs)`, `rendre($id)` <br> - Création de PretController avec les méthodes formulaire(), enregistrer(), retour($id) <br> - Le déplacement des fichiers depuis `templates/` vers `app/Views` a été fait petit à petit lors du test de chaque route, puis le dossier a été supprimé. <br> - `src/` a également été supprimé, le contenu de helpers a été adapté et placé dans `app/helpers.php` | | |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -53,7 +53,7 @@ La limite: Logique de traitement et d'accès aux données mélangés dans action
 
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 
-> Réponse :
+> Réponse : La méthode `erreur()` du contrôleur de base est publique car Router.php dans la fonction repartir doit l'appeler pour les erreurs 404 et 405. <br> - Regrouper la validation dans le modèle permet de garder des contrôleurs courts et de placer les règles métier à un seul endroit.
 
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 
@@ -119,7 +119,9 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+| `127.0.0.1:55442 [500]: GET /equipements`<br>`Uncaught Error: Call to undefined method App\Models\Equipement::liste()` | La méthode s'appelle `tous()` et non `liste()`. | Remplacer `liste()` par `tous()`. | Vérifier les noms des méthodes dans les modèles. |
+| `127.0.0.1:54880 [500]: POST /prets/nouveau`<br>`Uncaught Error: Call to protected method App\Models\Pret::valider()` | La méthode était `protected` alors qu'elle est appelée depuis `PretController`. | Déclarer la méthode `valider()` en `public`. | Vérifier la visibilité des méthodes appelées depuis d'autres classes. |
+| `127.0.0.1:55011 [500]: GET /equipements/4`<br>`Uncaught TypeError: App\Models\Pret::deEquipement(): Return value must be of type array\|false, none returned`<br>`in /home/randie/projets/m1-pret-materiel/seance-04/app/Models/Pret.php:42` | La méthode `deEquipement()` ne retournait aucune valeur. | Ajouter `return $historiques;` après `fetchAll()`. | Vérifier que toutes les méthodes ayant un type de retour déclaré retournent bien une valeur. |
 
 ---
 

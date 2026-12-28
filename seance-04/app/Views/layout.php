@@ -35,9 +35,7 @@
     </nav>
     <main class="container my-3">
         <h2><?= e($titre); ?></h2>
-        <?php
-            include $contenu; 
-        ?>
+        <?= $contenu; ?>
     </main>
 
     <footer>

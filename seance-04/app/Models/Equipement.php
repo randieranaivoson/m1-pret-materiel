@@ -13,7 +13,7 @@ class Equipement
         return $stmt->fetch();
     }
 
-    public static function tous(string $recherche=''): array|false 
+    public static function tous(string $recherche=''): array
     {
         if($recherche) {
             $stmt = Database::connexion()->prepare('SELECT * FROM equipements WHERE designation LIKE :recherche ORDER BY reference');
@@ -24,7 +24,7 @@ class Equipement
         return $stmt->fetchAll();
     }
 
-    public static function disponibles(): array|false {
+    public static function disponibles(): array {
         $stmt = Database::connexion()->query("SELECT * FROM equipements WHERE etat='Disponible'");
         return $stmt->fetchAll();
     }
@@ -37,5 +37,13 @@ class Equipement
     public static function decompte(): array {
         $stmt = Database::connexion()->query("SELECT temp.column1 as etat, COUNT(id) as nb from equipements e RIGHT JOIN(VALUES('Disponible'), ('En panne'), ('Prêté')) AS temp ON temp.column1=e.etat GROUP BY temp.column1");
         $stmt->fetchAll(PDO::FETCH_KEY_PAIR);
+    }
+
+    public static function changeState($pdo, $id, $state): bool {
+        $stmt = $pdo->prepare(
+            "UPDATE equipements SET etat=:state WHERE id=:eq_id"
+        );
+
+        return $stmt->execute(['eq_id' => $id, 'state'=>$state]);
     }
 }
