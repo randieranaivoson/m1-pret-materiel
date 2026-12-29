@@ -1,0 +1,12 @@
+{
+    "name": "etu003331/pret-materiel",
+    "authors": [
+        {
+            "name": "Randie Ranaivoson",
+            "email": "randieranaivoson@gmail.com"
+        }
+    ],
+    "require": {
+        "flightphp/core": "^3.19"
+    }
+}
