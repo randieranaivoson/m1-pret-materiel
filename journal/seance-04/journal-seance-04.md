@@ -138,60 +138,60 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Rôle du modèle, de la vue et du contrôleur, en une phrase chacun**
 
-> 
+> Le modèle contient les logiques métiers et la récupération des données ou les intéractions avec la base de données. La vue concerne l'affichage des pages et données à l'utilisateur. Le contrôleur est responsable de la verification et redirection de chaque requête
 
 **2. Deux règles de dépendance entre modèle, vue et contrôleur**
 
-> 
+> Les vues ne récupèrent pas les données GET et POST; pas d'intéraction avec la base de données directement dans les controllers
 
 **3. Rôle du chargeur automatique et association d'une classe à un fichier**
 
-> 
+> Le chargeur automatique permet de charger une classe utilisée sans avoir à utiliser `require` ou `include` à chaque fois. Chaque classe est définie dans un fichier avec le même nom.
 
 **4. Pourquoi tester un modèle sans passer par le navigateur ?**
 
-> 
+> Tester un modèle sans passer par le navigateur permet de verifier directement la logique métier et les interactions avec la base sans dépendre de l'interface
 
 **5. Différence entre une méthode `static` et une méthode d'instance, avec un exemple de chaque dans l'application**
 
-> 
+> Une méthode static appartient directement à la classe et peut être appelée sans créer un objet de cette classe. Une méthode d'instance appartient à un objet créé à partir d'une classe.
 
 **6. Deux limites de ce MVC fait maison**
 
-> 
+> - L'adresse ne fonctionnera pas dans le cas où le paramètre sera un string et non un int avec la fonction `intval` dans la fonction `repartir()`<br> -  Pas de système de migration pour la base de données
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
+- **Une notion maintenant claire** : Le chargeur automatique
 - **Une notion encore floue** :
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
 - **Part du travail assistée par l'IA** (estimation en %) :
 - **Trois éléments de code écrits à la main qu'une bibliothèque pourrait fournir (pour la séance 5)** :
-  1.
-  2.
-  3.
+  1. Le routage (`app/Core/Router.php`)
+  2. La lecture de la requête
+  3. Le rendu des vues
 - **Question à poser en début de séance 5** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | ☐ | ☐ |
-| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☐ | ☐ |
-| Écrire un test automatisé simple | ☐ | ☐ | ☐ | ☐ |
-| Expliquer une règle de dépendance entre couches | ☐ | ☐ | ☐ | ☐ |
+| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | ☒ | ☐ |
+| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | ☒ | ☐ |
+| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☐ | ☒ |
+| Écrire un test automatisé simple | ☐ | ☐ | ☒ | ☐ |
+| Expliquer une règle de dépendance entre couches | ☐ | ☒ | ☐ | ☐ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
-- [ ] Aucune requête SQL dans les contrôleurs et les vues, aucun HTML dans les modèles
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-04/` du dépôt public
-- [ ] Captures dans `journal/seance-04/captures/`
-- [ ] Sources placées dans `seance-04/`, commits poussés
-- [ ] Tag `seance-04` créé et poussé
+- [ . ] `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
+- [ . ] Aucune requête SQL dans les contrôleurs et les vues, aucun HTML dans les modèles
+- [ . ] Numéro ETU renseigné en tête de journal
+- [ . ] Journal placé dans `journal/seance-04/` du dépôt public
+- [ . ] Captures dans `journal/seance-04/captures/`
+- [ . ] Sources placées dans `seance-04/`, commits poussés
+- [ . ] Tag `seance-04` créé et poussé
