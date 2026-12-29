@@ -38,7 +38,7 @@ La limite: Logique de traitement et d'accès aux données mélangés dans action
 | 09:00 | 2 | - Complétion des trous dans  `app/autoload.php` et `public/index.php` et déplacement de `config.php` dans `config/` <br> - Ecriture d'un script essai.php qui appelle `Equipement::tous()` et affiche le resultat avec `print_r` <br> - Correction de ma fonction tous(), mon bloc else contenait encore la condition `WHERE designation LIKE :recherche` <br> - Adaptation des chemins des imports dans `init.php` <br> - Lancement de init.php puis essai.php qui affiche bien la liste des équipements, suppression de essai.php  | | |
 | 16:45 | 3 | - Implémentation des fonctions `methode()`, `chemin()`, `get($cle)`, `post($cle)` dans app/Core/Request.php <br> - Implémentation des fonctions `vue()`, `rediriger()`, `erreur()`dans app/Core/Controller.php <br> - Implémentation de `repartir($request)` dans app/Core/Router.php avec la classe qui a comme attribut la table des routes <br> - Declaration de la table des routes dans `config/routes.php` <br> - Création de AccueilController avec la méthode index() <br> - Création de EquipementController avec les méthodes liste(), detail($id) <br> - Création de app/Models/Pret avec les méthode `deEquipement($id)`, `valider($valeurs)`, `enregistrer($valeurs)`, `rendre($id)` <br> - Création de PretController avec les méthodes formulaire(), enregistrer(), retour($id) <br> - Le déplacement des fichiers depuis `templates/` vers `app/Views` a été fait petit à petit lors du test de chaque route, puis le dossier a été supprimé. <br> - `src/` a également été supprimé, le contenu de helpers a été adapté et placé dans `app/helpers.php` | | |
 | 22:00 | 4 | Ecriture du script dans `tests/modeles.php`: - définition de `DB_FILE` vers un fichier temporaire avant d'inclure config.php <br> - Creation de la base avec schema.sql <br> - Definition de la fonction `verifier(bool $condition, string $message)` qui affiche OK ou ÉCHEC <br> - Verification des comportements: tous avec et sans recherche, trouver d'un identifiant existant et inexistant, disponibles, valider avec un cas valide, un e-mail invalide et un équipement déjà prêté, enregistrer suivi du changement d'état, rendre suivi du retour à « Disponible » <br> - Rajout de code pour suppression de la base temporaire et code de sortie | | |
-| | 5 | | | |
+| 09:50 | 5 | - Expérience A: rajout de verificaton de la différence entre `date_sortie` et `date_retour` qui ne doit pas dépasser 14jours dans la fonction `valider()` dans app/Models/Pret.php <br> - Expérience B: execution des commandes de verification avec `grep` et tests de quelques url avec `curl` pour verifier les codes http rendus  | | |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -61,7 +61,7 @@ La limite: Logique de traitement et d'accès aux données mélangés dans action
 
 **Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
 
-> Réponse :
+> Réponse : La règle des 14 jours n'a demandé de modifier qu'un seul fichier de l'application : `app/Models/Pret.php`, dans la méthode `valider()`. En séance 2, un seul fichier aurait aussi suffi : `formulaire.php`, dans `validateData()`.
 
 ---
 
@@ -69,19 +69,19 @@ La limite: Logique de traitement et d'accès aux données mélangés dans action
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| Nombre de vérifications écrites et nombre réussies | | |
-| `grep -rn "Database" app/Controllers app/Views` | | |
-| `grep -rnE "echo|<html|<div" app/Models` | | |
-| `grep -rnE "\$_GET|\$_POST" app/Models app/Views` | | |
-| Routes de la séance 3 conservées (codes 200, 404, 405, 302) | | |
+| Nombre de vérifications écrites et nombre réussies | 11 écrites, 11 réussies | Oui |
+| `grep -rn "Database" app/Controllers app/Views` | Aucune ligne affichée | Oui |
+| `grep -rnE "echo\|<html\|<div" app/Models` | Aucune ligne affichée | Oui |
+| `grep -rnE '\$_(GET\|POST)' app/Models app/Views` | Aucune ligne affichée | Oui |
+| Routes de la séance 3 conservées (codes 200, 404, 405, 302) | `GET /`: 200; `GET /equipements/`: 200;  `GET /equipements/3?q=x`:200; `GET /equipements/999`:200; `GET /equipements/abc`: 404;  `POST /equipements`:405; `GET /prets/3/retour`:405; `POST /prets/3/retour`:409;     | Non, le renvoi d'erreur 404 a été oublié dans EquipementController lorsque l'équipement est introuvable, de ce fait a été ajouté |
 
 ---
 
 ## 4. Expérience A de la partie 5 : modifier une règle de gestion
 
-- **Règle ajoutée (durée maximale de 14 jours) et fichiers modifiés** :
-- **Même modification dans la séance 2 : fichiers concernés** :
-- **Conclusion sur la séparation des responsabilités** :
+- **Règle ajoutée (durée maximale de 14 jours) et fichiers modifiés**: j'ai ajouté le contrôle dans `Pret::valider()` : la date de retour prévue ne peut pas dépasser la date de sortie de plus de 14 jours. Un seul fichier de l'application est modifié : `app/Models/Pret.php`.
+- **Même modification dans la séance 2 : fichiers concernés** : un seul fichier également, `formulaire.php`, dans ma fonction `validateData()`.
+- **Conclusion sur la séparation des responsabilités** : ici, la séparation ne réduit pas le nombre de fichiers à modifier. Mais la règle se trouve dans le modèle, séparée du HTML, de `$_POST` et des redirections. Elle est plus facile à retrouver, réutilisable et testable avec `tests/modeles.php`, sans navigateur.
 
 ---
 

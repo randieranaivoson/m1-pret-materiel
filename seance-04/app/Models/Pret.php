@@ -3,6 +3,7 @@ namespace App\Models;
 
 use App\Core\Database;
 use App\Models\Equipement;
+use DateTimeImmutable;
 
 class Pret
 {
@@ -32,6 +33,16 @@ class Pret
         if(!empty($date_retour) && !empty($date_sortie) && $date_retour < $date_sortie){
             $errors[] = "La date de retour prévue ne peut pas etre antérieure à la date de sortie";
         }
+
+        $sortie = new DateTimeImmutable($date_sortie);
+        $retour = new DateTimeImmutable($date_retour);
+        $interval = $sortie->diff($retour);
+        $nb_diff_jour = $interval->format("%a");
+
+        if($nb_diff_jour > 14) {
+            $errors[] = "Le prêt ne peut pas dépasser 14 jours";
+        }
+
         return $errors;
     }
 

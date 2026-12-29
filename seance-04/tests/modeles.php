@@ -85,6 +85,18 @@ $valider_eq_non_dispo = Pret::valider($valeurs_eq_non_dispo);
 verifier(count($valider_eq_non_dispo)===1, 'Verification valider avec equipement deja prêté');
 
 
+$valeurs_pret_sup_14j = [
+    'emprunteur' => 'test',
+    'email' => 'test@gmail.com',
+    'date_sortie' => '2026-12-28',
+    'date_retour' => '2027-02-10',
+    'eq_id' => 3,
+    'remarques' => ''
+];
+$valider_pret_sup14j = Pret::valider($valeurs_pret_sup_14j);
+verifier(count($valider_pret_sup14j)===1, 'Verification prêt ne peut pas dépasser 14j');
+
+
 $enregistrer = Pret::enregistrer($valeurs_valide);
 $eq_change_state = Equipement::trouver($valeurs_valide['eq_id']);
 verifier($enregistrer && $eq_change_state['etat']==='Prêté', 'Verification enregistrer');

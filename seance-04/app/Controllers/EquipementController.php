@@ -14,6 +14,9 @@ class EquipementController extends Controller {
 
     public function detail($id){
         $equipement = Equipement::trouver($id);
+        if(!$equipement){
+            $this->erreur(404, 'Identifiant inexistant ou invalide');
+        }
         $historiques = Pret::deEquipement($id);
         return $this->vue('detail', ['equipement' => $equipement, 'historiques'=> $historiques], "Détail de l'équipement");
     }
