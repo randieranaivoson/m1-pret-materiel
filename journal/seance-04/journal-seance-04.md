@@ -5,10 +5,10 @@
 | **Numéro ETU** | ETU003331 |
 | **Nom et prénom** | RANAIVOSON Miora Randie |
 | **Date** |  28/12/2026 |
-| **Durée réelle** | |
+| **Durée réelle** | 5h |
 | **Dépôt public** | https://github.com/randieranaivoson/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-04/journal-seance-04.md` |
-| **Dernier commit** | |
+| **Dernier commit** | seance4-dernier-commit |
 | **Système et version de PHP** | Windows (WSL) et PHP 8.5.4 |
 
 ---
