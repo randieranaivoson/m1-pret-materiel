@@ -1,6 +1,7 @@
 <?php
 require __DIR__ . '/config/config.php';
-require RACINE . '/app/Core/Database.php';
+require __DIR__ . '/vendor/autoload.php';
+
 use App\Core\Database;
 
 if (!is_dir(dirname(DB_FILE))) {

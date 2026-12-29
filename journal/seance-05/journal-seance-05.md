@@ -35,7 +35,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| 21:45 | 1 | - Complétion de la section autoload de composer.json <br> - Suppression de `app/autoload.php` et remplacement des inclusions par `require __DIR__ . '/../vendor/autoload.php'` <br> - Lancement de `php tests/modeles.php` avec les tests qui passent | | |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -46,7 +46,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 **Partie 1 : que contient `composer.lock` et pourquoi le versionne-t-on ? Quelle différence entre `composer install` et `composer update` ?**
 
-> Réponse :
+> Réponse : composer.lock contient les dépendances de l'application, on le versionne pour garantir que chaque développeur et chaque serveur installe le même code. <br> - `composer install` installe exactement les versions inscrites dans `composer.lock` et `composer update` regarde le contenu de `composer.json`, telecharge et installe les versions les plus récentes et met à jour `composer.lock`
 
 **Partie 2 : qui crée l'objet contrôleur : votre code ou Flight ? Que se passe-t-il si une méthode de contrôleur déclare un paramètre `int $id` ? Notez le message d'erreur exact et son explication.**
 

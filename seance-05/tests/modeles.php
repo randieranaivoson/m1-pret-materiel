@@ -2,7 +2,7 @@
 const DB_FILE = __DIR__ . '/data_temp/pret.sqlite';
 
 require __DIR__ . '/../config/config.php';
-require RACINE . '/app/autoload.php';
+require __DIR__ . '/../vendor/autoload.php';
 
 require RACINE . '/app/Core/Database.php';
 use App\Core\Database;
@@ -53,7 +53,7 @@ verifier($cond_dispo, "Verification disponibles()");
 
 $valeurs_valide = [
     'emprunteur' => 'test',
-    'email' => 'test',
+    'email' => 'test@gmail.com',
     'date_sortie' => '2026-12-28',
     'date_retour' => '2027-01-10',
     'eq_id' => 3,
