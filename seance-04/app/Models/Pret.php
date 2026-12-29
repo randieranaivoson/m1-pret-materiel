@@ -126,4 +126,9 @@ class Pret
             return false;
         }
     }
+
+    public static function enRetard(): array {
+        $stmt = Database::connexion()->query("SELECT p.*, e.designation as eq FROM prets p JOIN equipements e ON e.id=p.equipement_id WHERE p.date_retour_effective is NULL AND p.date_retour_prevue < date('now')");
+        return $stmt->fetchAll();
+    }
 }

@@ -28,7 +28,8 @@
                 <ul class="navbar-nav">
                     <li class="nav-item"><a class="nav-link <?= menu_classe_active('/')?>" href="<?= url('/') ?>">Accueil</a></li>
                     <li class="nav-item"><a class="nav-link <?= menu_classe_active('/equipements')?>" href="<?= url('/equipements') ?>">Équipements</a></li>
-                    <li class="nav-item"><a class="nav-link <?= menu_classe_active('/prets')?>" href="<?= url('/prets/nouveau') ?>">Nouveau prêt</a></li>
+                    <li class="nav-item"><a class="nav-link <?= menu_classe_active('/prets/nouveau')?>" href="<?= url('/prets/nouveau') ?>">Nouveau prêt</a></li>
+                    <li class="nav-item"><a class="nav-link <?= menu_classe_active('/prets/retards')?>" href="<?= url('/prets/retards') ?>">Prêts en retard</a></li>
                 </ul>
             </div>
         </div>

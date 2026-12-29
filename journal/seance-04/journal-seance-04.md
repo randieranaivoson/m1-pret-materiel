@@ -39,7 +39,7 @@ La limite: Logique de traitement et d'accès aux données mélangés dans action
 | 16:45 | 3 | - Implémentation des fonctions `methode()`, `chemin()`, `get($cle)`, `post($cle)` dans app/Core/Request.php <br> - Implémentation des fonctions `vue()`, `rediriger()`, `erreur()`dans app/Core/Controller.php <br> - Implémentation de `repartir($request)` dans app/Core/Router.php avec la classe qui a comme attribut la table des routes <br> - Declaration de la table des routes dans `config/routes.php` <br> - Création de AccueilController avec la méthode index() <br> - Création de EquipementController avec les méthodes liste(), detail($id) <br> - Création de app/Models/Pret avec les méthode `deEquipement($id)`, `valider($valeurs)`, `enregistrer($valeurs)`, `rendre($id)` <br> - Création de PretController avec les méthodes formulaire(), enregistrer(), retour($id) <br> - Le déplacement des fichiers depuis `templates/` vers `app/Views` a été fait petit à petit lors du test de chaque route, puis le dossier a été supprimé. <br> - `src/` a également été supprimé, le contenu de helpers a été adapté et placé dans `app/helpers.php` | | |
 | 22:00 | 4 | Ecriture du script dans `tests/modeles.php`: - définition de `DB_FILE` vers un fichier temporaire avant d'inclure config.php <br> - Creation de la base avec schema.sql <br> - Definition de la fonction `verifier(bool $condition, string $message)` qui affiche OK ou ÉCHEC <br> - Verification des comportements: tous avec et sans recherche, trouver d'un identifiant existant et inexistant, disponibles, valider avec un cas valide, un e-mail invalide et un équipement déjà prêté, enregistrer suivi du changement d'état, rendre suivi du retour à « Disponible » <br> - Rajout de code pour suppression de la base temporaire et code de sortie | | |
 | 09:50 | 5 | - Expérience A: rajout de verificaton de la différence entre `date_sortie` et `date_retour` qui ne doit pas dépasser 14jours dans la fonction `valider()` dans app/Models/Pret.php <br> - Expérience B: execution des commandes de verification avec `grep` et tests de quelques url avec `curl` pour verifier les codes http rendus  | | |
-| | 6 | | | |
+| 10:50 | 6 | - Implémentation d'une fonction `enRetard()` dans `app/Models/Pret` pour récupérer la liste des prêts en retards (prêts non rendus dont la date de retour prévue est dépassée) <br> - Rajout d'une route pour `/prets/retards` dans `config/routes.php` <br> - Rajout de la fonction `enRetard()` dans `PretController` <br> - Création de la page dans `Views/retards.php`   | | |
 
 ### Questions posées par le TP
 
@@ -127,10 +127,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-04/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : B
+- **Démarche suivie** : Implémentation d'une fonction `enRetard()` dans `app/Models/Pret` pour récupérer la liste des prêts en retards; rajout d'une route pour `/prets/retards` dans `config/routes.php`; rajout de la fonction `enRetard()` dans `PretController`; Création de la page dans `Views/retards.php` et rajout d'un menu "Prêts en retard" dans le navbar
+- **Résultat** (captures dans `journal/seance-04/captures/`) : La liste des prêts en retards affichés s'il y en a
+- **Limites constatées** : affiche uniquement les prêts actuellement en retard, sans possibilité de filtrer les résultats par date ou par emprunteur. <br> - gestion des pénalités de retard
 
 ---
 
