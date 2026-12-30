@@ -1,10 +1,10 @@
 <?php
 namespace App\Controllers;
-use App\Core\Controller;
+use Flight;
 use App\Models\Equipement;
 use App\Models\Pret;
 
-class PretController extends Controller {
+class PretController {
     public function formulaire(){
         $valeurs = [
             'emprunteur' => '',
@@ -14,32 +14,34 @@ class PretController extends Controller {
             'remarques' => '',
             'errors'=> []
         ];
-        $eq_id = $this->requete->get('equipement');
+        $eq_id = Flight::request()->query->equipement ?? '';
         $equipements = Equipement::disponibles();
         $data = $valeurs;
         $data['equipements'] = $equipements;
         $data['eq_id']=$eq_id;
 
-        return $this->vue('formulaire', $data, 'Nouveau prêt');
+        return vue('formulaire', $data, 'Nouveau prêt');
     }
 
     public function enregistrer(){
         $valeurs = [
-            'emprunteur' => $this->requete->post('emprunteur'),
-            'email' => $this->requete->post('email'),
-            'eq_id' => $this->requete->post('equipement'),
-            'date_sortie' => $this->requete->post('date_sortie'),
-            'date_retour' => $this->requete->post('date_retour'),
-            'remarques' => $this->requete->post('remarques')
+            'emprunteur' => Flight::request()->data->emprunteur ?? '',
+            'email' => Flight::request()->data->email ?? '',
+            'eq_id' => Flight::request()->data->equipement ?? '',
+            'date_sortie' => Flight::request()->data->date_sortie ?? '',
+            'date_retour' => Flight::request()->data->date_retour ?? '',
+            'remarques' => Flight::request()->data->remarques ?? ''
         ];
 
         $errors = Pret::valider($valeurs);
         if(empty($errors)){
             $submit = Pret::enregistrer($valeurs);
             if(!$submit){
-                $this->erreur($message="L'insertion du prêt a echoué");
+                erreur(500, "L'insertion du prêt a echoué");
+                return;
             } else {
-                $this->rediriger("/equipements/".$valeurs['eq_id']);
+                rediriger("/equipements/".$valeurs['eq_id']);
+                return;
             }
         }
 
@@ -48,7 +50,7 @@ class PretController extends Controller {
         $data['errors'] = $errors;
         $data['equipements'] = $equipements;
 
-        return $this->vue('formulaire', $data, 'Nouveau prêt');
+        return vue('formulaire', $data, 'Nouveau prêt');
     }
 
     public function retour($id)
@@ -56,19 +58,21 @@ class PretController extends Controller {
         $pret = Pret::trouver($id);
 
         if ($pret === false) {
-            $this->erreur(404, 'Prêt introuvable.');
+            erreur(404, 'Prêt introuvable.');
+            return;
         }
 
         if (!empty($pret['date_retour_effective'])) {
-            $this->erreur(409, 'Ce prêt est déjà rendu.');
+            erreur(409, 'Ce prêt est déjà rendu.');
+            return;
         }
 
         Pret::rendre($id);
-        $this->rediriger('/equipements/' . $pret['equipement_id']);
+        rediriger('/equipements/' . $pret['equipement_id']);
     }
 
     public function enRetard(){
         $prets = Pret::enRetard();
-        return $this->vue('retards', ['prets'=>$prets], 'Liste des prêts en retard');
+        return vue('retards', ['prets'=>$prets], 'Liste des prêts en retard');
     }
 }

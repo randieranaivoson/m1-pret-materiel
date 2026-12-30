@@ -36,7 +36,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 21:45 | 1 | - Complétion de la section autoload de composer.json <br> - Suppression de `app/autoload.php` et remplacement des inclusions par `require __DIR__ . '/../vendor/autoload.php'` <br> - Lancement de `php tests/modeles.php` avec les tests qui passent | | |
-| | 2 | | | |
+| 06:20 | 2 | - Complétion de `public/index.php` <br> - Remplacement de la table de la séance 4 par des déclarations Flight tout en complétant les trous dans `config/routes.php` <br> - Lecture du paramètre de recherche avec l'objet de requête Flight <br> - Suppression de `app/Core/Router.php`, `app/Core/Request.php` et la classe de base `Controller` <br> Transformation des contrôleurs en classes simples sans héritage et déplacement des fonctions qui était dans `app/Core/Controller` en fonctions d'aides dans `helpers.php` <br> - Test de `/`, `/equipements`, `/equipements/2`, `/equipements/abc`. | | |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -50,7 +50,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 **Partie 2 : qui crée l'objet contrôleur : votre code ou Flight ? Que se passe-t-il si une méthode de contrôleur déclare un paramètre `int $id` ? Notez le message d'erreur exact et son explication.**
 
-> Réponse :
+> Réponse : C'est Flight qui crée l'objet contrôleur. Si une méthode de contrôleur déclare un paramètre `int $id`, on a erreur 500 car la méthode attend alors un int alors que le paramètre reste en string car aucune partie de code ne l'a converti.
 
 **Partie 4 : quelle conclusion tirez-vous du tableau de comparaison : fonctions prises en charge par le micro-framework, et éléments restant à votre charge ?**
 
