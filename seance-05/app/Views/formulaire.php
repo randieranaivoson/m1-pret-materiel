@@ -30,7 +30,7 @@
                     foreach($equipements as $eq):
             ?>
                         <option value="<?= $eq['id']?>" <?php 
-                            if(($eq_id && (int)$eq['id'] === $get_eq_id) || (!empty($eq_id) && (int)$eq['id'] === (int)$eq_id)) :
+                            if(($eq_id && (int)$eq['id'] === $eq_id) || (!empty($eq_id) && (int)$eq['id'] === (int)$eq_id)) :
                                 echo 'selected';
                             endif;
                         ?> ><?= e($eq['designation'])?></option>

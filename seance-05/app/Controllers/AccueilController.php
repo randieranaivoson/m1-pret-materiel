@@ -1,8 +1,9 @@
 <?php
 namespace App\Controllers;
+use Flight;
 
 class AccueilController {
     public function index(){
-        return vue('accueil', [], 'Accueil');
+        afficher('accueil', [], 'Accueil');
     }
 }

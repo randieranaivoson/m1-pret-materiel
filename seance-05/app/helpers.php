@@ -14,7 +14,9 @@ function url($chemin) {
 }
 
 function chemin(){
-    $chemin = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?: '/';
+    $fullurl = Flight::request()->getFullUrl();
+
+    $chemin = parse_url($fullurl, PHP_URL_PATH) ?: '/';
     return $chemin === '/' ? '/' : rtrim($chemin, '/');
 }
 
@@ -31,31 +33,18 @@ function menu_classe_active($prefix){
     return '';
 }
 
-function vue(string $gabarit, array $donnees = [], string $titre = ''): void
-{
-    extract($donnees);
 
-    if (!str_ends_with($gabarit, '.php')) {
-        $gabarit .= '.php';
-    }
-
-    ob_start();
-    require RACINE . '/app/Views/' . $gabarit;
-    $contenu = ob_get_clean();
-
-    require RACINE . '/app/Views/layout.php';
+function afficher($gabarit, $donnees, $titre){
+    Flight::render($gabarit, $donnees, 'contenu');
+    Flight::render('layout', ['titre'=>$titre]);
 }
 
-function rediriger(string $chemin): void
-{
-    header('Location: ' . $chemin);
-    exit;
-}
-
-function erreur(int $code, string $message): void
+function erreur($code, $message): void
 {
     http_response_code($code);
-    vue('erreur', ['code' => $code, 'message' => $message], 'Erreur');
+    afficher('erreur', ['code' => $code, 'message' => $message], 'Erreur');
     exit;
 }
+
+
 ?>

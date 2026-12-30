@@ -37,7 +37,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 |---|---|---|---|---|
 | 21:45 | 1 | - Complétion de la section autoload de composer.json <br> - Suppression de `app/autoload.php` et remplacement des inclusions par `require __DIR__ . '/../vendor/autoload.php'` <br> - Lancement de `php tests/modeles.php` avec les tests qui passent | | |
 | 06:20 | 2 | - Complétion de `public/index.php` <br> - Remplacement de la table de la séance 4 par des déclarations Flight tout en complétant les trous dans `config/routes.php` <br> - Lecture du paramètre de recherche avec l'objet de requête Flight <br> - Suppression de `app/Core/Router.php`, `app/Core/Request.php` et la classe de base `Controller` <br> Transformation des contrôleurs en classes simples sans héritage et déplacement des fonctions qui était dans `app/Core/Controller` en fonctions d'aides dans `helpers.php` <br> - Test de `/`, `/equipements`, `/equipements/2`, `/equipements/abc`. | | |
-| | 3 | | | |
+| 08:50 | 3 | - Rajout des routes manquants dans `routes.php` <br> - Lecture des données de formulaire avec les propriétés `query` et `data` de Flight <br> - Utilisation de `Flight::render()` et fonction `afficher($gabarit, $donnees, $titre)` qui l'affiche <br> - Utilisation de `Flight::map('notFound', ...)` pour page introuvable <br> - Utilisation de `Flight::redirect()` pour la redirection <br> - Correction de `formulaire.php`, dans la séance j'ai oublié un nom de variable en tant que $get_eq_id qui n'existait pas  | | |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -66,14 +66,14 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `GET /` | | |
-| `GET /equipements/2` | | |
-| `GET /equipements/abc` | | |
-| `GET /equipements/999` | | |
-| `POST /prets/nouveau` avec des données invalides | | |
-| `POST /prets/nouveau` avec des données valides (code de redirection) | | |
-| `GET /prets/3/retour` (route déclarée en POST seulement) | | |
-| `php tests/modeles.php` | | |
+| `GET /` | code 200, page d'accueil affichée| Oui |
+| `GET /equipements/2` | code 200, page de detail | Oui |
+| `GET /equipements/abc` | code 404 | Oui |
+| `GET /equipements/999` | code 404 | Oui |
+| `POST /prets/nouveau` avec des données invalides | code 200 (erreurs sous forme de tableau renvoyé à /prets/nouveau) | oui |
+| `POST /prets/nouveau` avec des données valides (code de redirection) | code 303| 302 à la séance 4 |
+| `GET /prets/3/retour` (route déclarée en POST seulement) | code 405 | oui |
+| `php tests/modeles.php` | toutes les verifications passent | oui |
 
 ---
 
